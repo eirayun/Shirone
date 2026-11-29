@@ -1,39 +1,19 @@
 import path from "node:path";
 import type { AlbumLifeConfig } from "@/types/albumsConfig";
 
-export type LifePostMetadata = {
-	category?: string | null;
-	tags?: string[];
+export type LifeGalleryMetadata = {
+	gallery?: boolean;
 	password?: string;
+	encrypted?: boolean;
 };
 
-function normalizeText(value: string | undefined): string {
-	return value?.trim().toLowerCase() ?? "";
-}
-
-export function isLifeAlbumPost(
-	data: LifePostMetadata,
+export function isLifeAlbumEntry(
+	data: LifeGalleryMetadata,
 	life: AlbumLifeConfig,
 ): boolean {
-	if (life.excludeEncrypted && data.password) return false;
-
-	const category = normalizeText(data.category ?? undefined);
-	if (
-		category &&
-		life.excludeCategories.some((value) => normalizeText(value) === category)
-	) {
-		return false;
-	}
-
-	if (
-		category &&
-		life.includeCategories.some((value) => normalizeText(value) === category)
-	) {
-		return true;
-	}
-
-	const tags = new Set((data.tags ?? []).map(normalizeText));
-	return life.includeTags.some((tag) => tags.has(normalizeText(tag)));
+	if (data.gallery !== true) return false;
+	if (data.encrypted) return false;
+	return !(life.excludeEncrypted && data.password);
 }
 
 export function albumPhotoSourceKey(src: string, basePath = ""): string {

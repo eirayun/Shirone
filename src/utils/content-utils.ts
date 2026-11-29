@@ -204,6 +204,8 @@ type MomentItemBase = {
 	/** 正文 HTML（站点统一 markdown 插件链渲染） */
 	html: string;
 	pinned: boolean;
+	/** Explicit opt-in for the generated Life album. */
+	gallery: boolean;
 	location: string;
 	/** 心情 Iconify 图标名 */
 	mood: string;
@@ -307,6 +309,7 @@ export async function getSortedMoments(): Promise<MomentItem[]> {
 					published: new Date(entry.data.published).toISOString(),
 					html: "",
 					pinned: entry.data.pinned,
+					gallery: entry.data.gallery,
 					location: "",
 					mood: "",
 					filterTags: entry.data.tags,
@@ -323,6 +326,7 @@ export async function getSortedMoments(): Promise<MomentItem[]> {
 				...content,
 				filterTags: content.tags,
 				pinned: entry.data.pinned,
+				gallery: entry.data.gallery,
 				encrypted: false,
 				passwordHint: "",
 				payload: null,

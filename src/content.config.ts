@@ -17,6 +17,8 @@ const postsCollection = defineCollection({
 		image: z.string().optional().default(""),
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().nullable().default(""),
+		/** Explicitly include this post's body images in the generated Life album. */
+		gallery: z.boolean().optional().default(false),
 		/** City-level location inherited by body images without an explicit override. */
 		location: z.string().optional().default(""),
 		/** Optional per-image Life album metadata, matched by normalized source path. */
@@ -117,6 +119,8 @@ const momentsCollection = defineCollection({
 		/** Mood icon (Iconify name, e.g. `material-symbols:sentiment-excited-outline-rounded`). */
 		mood: z.string().optional().default(""),
 		tags: z.array(z.string()).optional().default([]),
+		/** Explicitly include this moment's attached images in the generated Life album. */
+		gallery: z.boolean().optional().default(false),
 		images: z
 			.array(
 				z.object({

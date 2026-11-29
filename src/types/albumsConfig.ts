@@ -4,9 +4,6 @@ export interface AlbumLifeConfig {
 	enable: boolean;
 	title: string;
 	description: string;
-	includeCategories: string[];
-	includeTags: string[];
-	excludeCategories: string[];
 	excludeEncrypted: boolean;
 }
 

@@ -6,6 +6,7 @@ description: ""
 category: 感悟
 tags: [AI, 学习]
 
+gallery: false
 pinned: false
 draft: false
 ---

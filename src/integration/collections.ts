@@ -19,6 +19,8 @@ export const postSchema: z.ZodType = z.object({
 	image: z.string().optional().default(""),
 	tags: z.array(z.string()).optional().default([]),
 	category: z.string().optional().nullable().default(""),
+	/** Explicitly include this post's body images in the generated Life album. */
+	gallery: z.boolean().optional().default(false),
 	/** City-level location inherited by body images without a per-image override. */
 	location: z.string().optional().default(""),
 	/** Per-image Life album overrides, matched by normalized source path. */
@@ -99,6 +101,8 @@ export const momentSchema: z.ZodType = z.object({
 	/** Mood icon (Iconify name, e.g. `material-symbols:sentiment-excited-outline-rounded`). */
 	mood: z.string().optional().default(""),
 	tags: z.array(z.string()).optional().default([]),
+	/** Explicitly include this moment's attached images in the generated Life album. */
+	gallery: z.boolean().optional().default(false),
 	images: z
 		.array(
 			z.object({

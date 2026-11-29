@@ -2,7 +2,10 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { albumPhotoSourceKey, isLifeAlbumPost } from "@utils/album-life-rules";
+import {
+	albumPhotoSourceKey,
+	isLifeAlbumEntry,
+} from "@utils/album-life-rules";
 import { readImageExifTakenAt } from "@utils/album-photo-date";
 import { resolveAsset, resolveImageAsset } from "@utils/asset-utils";
 import { getSortedMoments, getSortedPosts } from "@utils/content-utils";
@@ -59,7 +62,7 @@ export async function collectLifeAlbum({
 	const seen = new Set<string>();
 
 	for (const post of posts) {
-		if (!isLifeAlbumPost(post.data, albumsConfig.life)) continue;
+		if (!isLifeAlbumEntry(post.data, albumsConfig.life)) continue;
 		const { remarkPluginFrontmatter } = await render(post);
 		const images = (remarkPluginFrontmatter.albumImages ??
 			[]) as RawAlbumImage[];
@@ -114,7 +117,7 @@ export async function collectLifeAlbum({
 	if (momentsConfig.enable) {
 		const moments = await getSortedMoments();
 		for (const moment of moments) {
-			if (moment.encrypted) continue;
+			if (!isLifeAlbumEntry(moment, albumsConfig.life)) continue;
 			const date = moment.published.slice(0, 10);
 
 			for (const image of moment.images) {

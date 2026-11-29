@@ -80,17 +80,31 @@ test.describe("相册图片灯箱", () => {
 test.describe("Life 生活照片集", () => {
 	test("作为普通相册展示，并提供筛选与时间线", async ({ page }) => {
 		await page.goto("/moments/", { waitUntil: "networkidle" });
-		const sourceMomentPhoto = page.locator(".moment-card__gallery img").first();
+		const includedMoment = page
+			.locator(".moment-card")
+			.filter({ hasText: "#摄影" })
+			.first();
+		const excludedMoment = page
+			.locator(".moment-card")
+			.filter({ hasText: "#记录" })
+			.first();
+		const sourceMomentPhoto = includedMoment
+			.locator(".moment-card__gallery img")
+			.first();
 		test.skip(
 			(await sourceMomentPhoto.count()) === 0,
-			"当前没有可验证的公开 Moments 图片",
+			"当前没有 gallery: true 的公开 Moments 图片",
 		);
 		const momentAlt = await sourceMomentPhoto.getAttribute("alt");
-		const momentPublished = await sourceMomentPhoto
-			.locator("xpath=ancestor::article")
+		const momentPublished = await includedMoment
 			.locator("time")
 			.getAttribute("datetime");
 		const momentDate = momentPublished?.slice(0, 10).replaceAll("-", ".");
+		const excludedMomentSrc =
+			(await excludedMoment
+				.locator(".moment-card__gallery img")
+				.first()
+				.getAttribute("src")) ?? "";
 
 		await page.goto("/albums/", { waitUntil: "networkidle" });
 
@@ -113,6 +127,17 @@ test.describe("Life 生活照片集", () => {
 		await expect(momentPhoto.locator(".album-gallery__date")).toHaveText(
 			momentDate ?? "",
 		);
+		if (excludedMomentSrc) {
+			expect(
+				await page
+					.locator(".album-gallery__item img")
+					.evaluateAll(
+						(images, excludedSrc) =>
+							images.some((image) => image.getAttribute("src") === excludedSrc),
+						excludedMomentSrc,
+					),
+			).toBe(false);
+		}
 
 		const toolbarBox = await page
 			.locator(".album-gallery__toolbar")

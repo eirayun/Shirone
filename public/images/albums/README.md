@@ -4,11 +4,12 @@ Create one directory per album under `public/images/albums/<id>/`.
 
 ## Generated Life album
 
-`/albums/life/` is generated from body images in matching blog posts and attached images in public moments; it is not a directory under `public/images/albums/`. A post is included when its `category` or `tags` match `albumsConfig.life` in `src/config/albumsConfig.ts`. `includeCategories`, `includeTags`, and `excludeCategories` are trimmed and case-insensitive, and encrypted posts are skipped unless `excludeEncrypted` is `false`. All public moments with images are included when `momentsConfig.enable` is on; encrypted moments never contribute images.
+`/albums/life/` is generated from body images in explicitly selected blog posts and attached images in explicitly selected moments; it is not a directory under `public/images/albums/`. Set `gallery: true` in a post or moment's frontmatter to include all of its images. Entries without `gallery: true` are excluded, and encrypted posts and moments never contribute images.
 
 Use the optional post-level `location` as the default place for every extracted photo, and `galleryPhotos` to override individual sources:
 
 ```yaml
+gallery: true
 location: 京都
 galleryPhotos:
   - src: ./images/yasaka.webp
