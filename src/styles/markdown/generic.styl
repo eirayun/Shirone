@@ -3,8 +3,13 @@
     border-radius: var(--shape-corner-m)
 
   hr
+    position: relative
+    width: calc(100% - 0.25rem)
+    height: 0
+    margin: 2.5rem auto
     border: 0
-    border-top: 1px solid var(--line-divider)
+    border-top: 2px dashed unquote("color-mix(in srgb, var(--primary) 48%, var(--outline-variant))")
+    background: transparent
 
   iframe
     border-radius: var(--shape-corner-m)

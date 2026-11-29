@@ -93,17 +93,34 @@
   }
 
   blockquote {
-    @apply not-italic border-transparent relative;
+    position: relative;
+    margin: var(--m3e-space-2) 0 var(--m3e-space-3);
+    padding: var(--m3e-space-2) var(--m3e-space-4);
+    border: 0;
+    border-left: 4px solid var(--primary);
+    border-left-color: var(--primary) !important;
+    border-radius: var(--shape-corner-s);
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--on-surface-variant);
     font-weight: inherit;
+    font-style: normal !important;
 
     &:before {
-      @apply content-[''] absolute -left-1 block transition bg-[var(--primary)] h-full w-1 rounded-full;
+      content: none;
     }
 
     /* Remove the double quotes from default styles */
     p:before,
     p:after {
       @apply content-none;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
     }
   }
 
