@@ -1,49 +1,97 @@
-/**
- * Based on the discussion at https://github.com/expressive-code/expressive-code/issues/153#issuecomment-2282218684
- */
 import { definePlugin } from "@expressive-code/core";
+import type { Element, ElementContent } from "hast";
+
+const LANGUAGE_LABELS: Record<string, string> = {
+	ansi: "Terminal",
+	bash: "Bash",
+	css: "CSS",
+	html: "HTML",
+	javascript: "JavaScript",
+	js: "JavaScript",
+	jsx: "JSX",
+	json: "JSON",
+	markdown: "Markdown",
+	md: "Markdown",
+	plaintext: "Text",
+	pug: "Pug",
+	py: "Python",
+	sh: "Shell",
+	shell: "Shell",
+	shellsession: "Terminal",
+	svelte: "Svelte",
+	terminal: "Terminal",
+	text: "Text",
+	ts: "TypeScript",
+	tsx: "TSX",
+	typescript: "TypeScript",
+	yaml: "YAML",
+	yml: "YAML",
+	zsh: "Zsh",
+};
+
+function hasClass(node: Element, className: string): boolean {
+	const value = node.properties?.className;
+	return Array.isArray(value) && value.includes(className);
+}
+
+function findFrame(node: Element): Element | null {
+	if (node.tagName === "figure" && hasClass(node, "frame")) return node;
+	for (const child of node.children ?? []) {
+		if (child.type !== "element") continue;
+		const match = findFrame(child);
+		if (match) return match;
+	}
+	return null;
+}
+
+function findHeader(frame: Element): Element | null {
+	for (const child of frame.children ?? []) {
+		if (child.type === "element" && hasClass(child, "header")) return child;
+	}
+	return null;
+}
+
+function findPreLanguage(frame: Element): string {
+	for (const child of frame.children ?? []) {
+		if (child.type !== "element" || child.tagName !== "pre") continue;
+		const value = child.properties?.dataLanguage;
+		if (typeof value === "string") return value;
+	}
+	return "";
+}
+
+export function resolveLanguageLabel(language: string): string {
+	const normalized = language.trim().toLowerCase();
+	return LANGUAGE_LABELS[normalized] ?? language.trim();
+}
 
 export function pluginLanguageBadge(): ReturnType<typeof definePlugin> {
 	return definePlugin({
 		name: "Language Badge",
-		baseStyles: () => `
-      [data-language]::before {
-        position: absolute;
-        z-index: 2;
-        right: 0.5rem;
-        top: 0.5rem;
-        padding: 0.1rem 0.5rem;
-        content: attr(data-language);
-        font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        font-size: 0.75rem;
-        font-weight: bold;
-        text-transform: uppercase;
-        color: var(--btn-content, oklch(0.75 0.1 var(--hue)));
-        background: var(--btn-regular-bg, oklch(0.33 0.035 var(--hue)));
-        border-radius: 0.5rem;
-        pointer-events: none;
-        transition: opacity 0.3s;
-        opacity: 0;
-      }
-      .frame:not(.has-title):not(.is-terminal) {
-        @media (hover: none) {
-          & [data-language]::before {
-            opacity: 1;
-            margin-right: 3rem;
-          }
-          & [data-language]:active::before {
-            opacity: 0;
-          }
-        }
-        @media (hover: hover) {
-          & [data-language]::before {
-            opacity: 1;
-          }
-          &:hover [data-language]::before {
-            opacity: 0;
-          }
-        }
-      }
-    `,
+		hooks: {
+			postprocessRenderedBlock: (context) => {
+				const frame = findFrame(context.renderData.blockAst);
+				const header = frame ? findHeader(frame) : null;
+				const language =
+					context.codeBlock.language?.trim() ||
+					(frame ? findPreLanguage(frame) : "");
+				if (!header || !language) return;
+
+				header.children ??= [];
+				const alreadyInjected = header.children.some(
+					(child) =>
+						child.type === "element" && hasClass(child, "code-language"),
+				);
+				if (alreadyInjected) return;
+
+				const label: Element = {
+					type: "element",
+					tagName: "span",
+					properties: { className: ["code-language"] },
+					children: [{ type: "text", value: resolveLanguageLabel(language) }],
+				};
+				header.children.unshift(label as ElementContent);
+			},
+		},
 	});
 }

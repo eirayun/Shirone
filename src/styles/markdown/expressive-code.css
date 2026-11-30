@@ -7,34 +7,105 @@
 }
 
 .expressive-code .frame {
-	box-shadow: none !important;
+	--code-toolbar-height: 2.75rem;
+	--code-dot-gap: 1.1rem;
+	--code-label-gap: 2.6rem;
+	--code-action-top: calc((var(--code-toolbar-height) - var(--m3e-space-8)) / 2);
+	--code-control-bg: var(--surface-container-high);
+	--code-control-bg-hover: var(--surface-container-highest);
+	--code-control-border: var(--outline-variant);
+	--code-control-color: var(--on-surface);
+	position: relative;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--outline-variant) 70%, transparent);
+	border-radius: var(--shape-corner-m);
+	box-shadow:
+		0 4px 12px color-mix(in srgb, var(--on-surface) 10%, transparent),
+		0 1px 2px color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+
+.expressive-code .frame > .header {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-start;
+	box-sizing: border-box;
+	min-height: var(--code-toolbar-height);
+	padding: 0 5.75rem 0 var(--m3e-space-3);
+	border-bottom: 1px solid
+		color-mix(in srgb, var(--outline-variant) 62%, transparent);
+	background: var(--codeblock-topbar-bg);
+	color: var(--on-surface-variant);
+}
+
+.expressive-code .frame > .header::before {
+	flex: 0 0 auto;
+	width: 0.75rem;
+	height: 0.75rem;
+	margin-inline: 0.125rem var(--code-label-gap);
+	border-radius: 50%;
+	background: #fc625d;
+	-webkit-mask-image: none;
+	mask-image: none;
+	box-shadow:
+		var(--code-dot-gap) 0 0 #fdbc40,
+		calc(var(--code-dot-gap) * 2) 0 0 #35cd4b;
+	content: "";
+}
+
+.custom-md .expressive-code .frame.is-terminal > figcaption.header {
+	align-items: center;
+	justify-content: flex-start;
+	padding: 0 5.75rem 0 var(--m3e-space-3);
+}
+
+.custom-md .expressive-code .frame.is-terminal > figcaption.header::before {
+	position: static;
+	flex: 0 0 auto;
+	width: 0.75rem;
+	height: 0.75rem;
+	margin-inline: 0.125rem var(--code-label-gap);
+	border-radius: 50%;
+	background: #fc625d;
+	-webkit-mask-image: none;
+	mask-image: none;
+	box-shadow:
+		var(--code-dot-gap) 0 0 #fdbc40,
+		calc(var(--code-dot-gap) * 2) 0 0 #35cd4b;
+	opacity: 1;
 }
 
 .expressive-code .title {
 	font-family: var(--m3e-font-mono-family);
 }
 
-.expressive-code .frame {
-	--code-action-top: var(--m3e-space-3);
-	--code-control-bg: var(--surface-container-high);
-	--code-control-bg-hover: var(--surface-container-highest);
-	--code-control-border: var(--outline-variant);
-	--code-control-color: var(--on-surface);
+.expressive-code .frame > .header .title {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-label-medium);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
-.expressive-code .frame pre[data-language]::before {
-	box-sizing: border-box;
-	border: 1px solid var(--code-control-border);
-	color: var(--code-control-color);
-	background: var(--code-control-bg);
-	box-shadow: var(--m3e-elevation-1);
-	font: var(--m3e-type-label-medium);
-	letter-spacing: 0;
+.expressive-code .code-language {
+	flex: 0 0 auto;
+	margin-inline-end: var(--m3e-space-3);
+	color: var(--on-surface-variant);
+	font: var(--m3e-type-label-large);
+	font-weight: 700;
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.expressive-code .frame > pre {
+	border-radius: 0 0 var(--shape-corner-m) var(--shape-corner-m) !important;
 }
 
 .expressive-code .frame.is-terminal,
 .expressive-code .frame.has-title {
-	--code-action-top: calc(var(--button-spacing, 0px) + var(--m3e-space-1));
+	--code-action-top: calc((var(--code-toolbar-height) - var(--m3e-space-8)) / 2);
 }
 
 /* !important boundary: Expressive Code owns generated copy-button offsets; Shirone owns control alignment within its frame. */
@@ -57,14 +128,13 @@
 	height: var(--m3e-space-8);
 	margin: 0;
 	padding: 0;
-	border: 1px solid var(--code-control-border);
-	border-radius: var(--shape-corner-s);
+	border: 0;
+	border-radius: var(--shape-corner-xs);
 	appearance: none;
 	color: var(--code-control-color);
-	background: var(--code-control-bg);
-	box-shadow: var(--m3e-elevation-1);
+	background: transparent;
 	cursor: pointer;
-	opacity: 0;
+	opacity: 0.72;
 	transition:
 		opacity var(--m3e-duration-short) var(--m3e-easing-standard),
 		background-color var(--m3e-duration-short) var(--m3e-easing-standard),
@@ -73,6 +143,7 @@
 
 .expressive-code .copy-btn:hover {
 	background: var(--code-control-bg-hover);
+	opacity: 1;
 }
 
 .expressive-code .copy-btn:active {
@@ -144,14 +215,13 @@
 	height: var(--m3e-space-8);
 	margin: 0;
 	padding: 0;
-	border: 1px solid var(--code-control-border);
-	border-radius: var(--shape-corner-s);
+	border: 0;
+	border-radius: var(--shape-corner-xs);
 	appearance: none;
 	color: var(--code-control-color);
-	background: var(--code-control-bg);
-	box-shadow: var(--m3e-elevation-1);
+	background: transparent;
 	cursor: pointer;
-	opacity: 0;
+	opacity: 0.72;
 	transition:
 		opacity var(--m3e-duration-short) var(--m3e-easing-standard),
 		background-color var(--m3e-duration-short) var(--m3e-easing-standard),
@@ -165,6 +235,7 @@
 
 .expressive-code.auto-collapsible .collapse-toggle-btn:hover {
 	background: var(--code-control-bg-hover);
+	opacity: 1;
 }
 
 .expressive-code.auto-collapsible .collapse-toggle-btn:active {
@@ -219,12 +290,13 @@
 
 @media (width < 768px) {
 	.expressive-code .frame {
-		--code-action-top: var(--m3e-space-2);
+		--code-toolbar-height: 2.75rem;
+		--code-action-top: calc((var(--code-toolbar-height) - var(--m3e-space-8)) / 2);
 	}
 
 	.expressive-code .frame.is-terminal,
 	.expressive-code .frame.has-title {
-		--code-action-top: calc(var(--button-spacing, 0px) + var(--m3e-space-1));
+		--code-action-top: calc((var(--code-toolbar-height) - var(--m3e-space-8)) / 2);
 	}
 
 	.expressive-code .copy-btn {
@@ -234,9 +306,16 @@
 	.expressive-code.auto-collapsible .collapse-toggle-btn {
 		right: calc(var(--m3e-space-8) + var(--m3e-space-4));
 	}
+}
 
-	/* !important boundary: Expressive Code owns the generated language label; Shirone hides it in its narrow frame layout. */
-	.expressive-code [data-language]::before {
-		display: none !important;
-	}
+/* Code Tree keeps its own header and file navigation; the embedded frame is chrome-free. */
+.custom-md .m3-code-tree__panel .expressive-code .frame {
+	overflow: visible;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+.custom-md .m3-code-tree__panel .expressive-code .frame > .header {
+	display: none !important;
 }
