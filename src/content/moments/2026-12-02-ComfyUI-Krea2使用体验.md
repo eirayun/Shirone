@@ -1,7 +1,7 @@
 ---
 published: 2026-12-02T23:45:00+08:00
 pinned: false
-gallery: true
+gallery: false
 mood: material-symbols:sentiment-excited-outline-rounded
 tags: [ComfyUI, AI绘画, Krea2]
 images:
