@@ -1,7 +1,7 @@
 ---
 title: Python 接入 MySQL：从增删改查到导出 Excel
 published: 2026-09-28
-description: "《Python 100 天》Day 44 的学习笔记整理：用 pymysql 连接 MySQL 的五步流程、增删改查代码实操，以及把数据导出到 Excel 的案例。"
+description: "用 pymysql 连接 MySQL 的五步流程、增删改查代码实操，以及把数据导出到 Excel 的案例。"
 category: 教程
 tags: [Python, MySQL, 数据库编程]
 series: "python-100-days"

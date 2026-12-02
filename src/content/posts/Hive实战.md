@@ -1,7 +1,7 @@
 ---
 title: Hive 实战
 published: 2026-09-30
-description: "《Python 100 天》Day 45 学习笔记整理：Hive 概述与环境搭建、HDFS 常用命令、建表与写入、常用函数、分组聚合与抽样排序，以及与 MySQL 的对比和性能优化。"
+description: "Hive 概述与环境搭建、HDFS 常用命令、建表与写入、常用函数、分组聚合与抽样排序，以及与 MySQL 的对比和性能优化。"
 category: 教程
 tags: [Hive, Hadoop, 数据仓库]
 series: "python-100-days"
@@ -13,7 +13,7 @@ draft: false
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 
-这是《Python 100 天》Day 45 的学习笔记整理，主题是 **Hive**——基于 Hadoop 的数据仓库工具。它把 SQL 查询翻译成 MapReduce、Tez 或 Spark 任务，让熟悉 SQL 的人也能操作分布式文件系统里的大规模数据。
+这一篇的主题是 **Hive**——基于 Hadoop 的数据仓库工具。它把 SQL 查询翻译成 MapReduce、Tez 或 Spark 任务，让熟悉 SQL 的人也能操作分布式文件系统里的大规模数据。
 
 原文是一份命令和配置手册式的素材：安装步骤、HDFS 命令、HiveQL 语句、函数速查表堆在一起。这里把它重新组织成一篇可以当作**速查手册**来读的长文：知识点按主题分层，命令和函数用表格呈现，长代码块放进折叠块，需要时展开，不需要时不影响阅读节奏。
 

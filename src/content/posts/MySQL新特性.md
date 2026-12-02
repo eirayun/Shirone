@@ -1,7 +1,7 @@
 ---
 title: MySQL 新特性：JSON 类型与窗口函数
 published: 2026-09-22
-description: "《Python 100 天》SQL 系列学习笔记：MySQL 的 JSON 数据类型与 JSON 函数、窗口函数的概念语法和排名统计实例。"
+description: "MySQL 的 JSON 数据类型与 JSON 函数、窗口函数的概念语法和排名统计实例。"
 category: 教程
 tags: [MySQL, 数据库]
 series: "python-100-days"

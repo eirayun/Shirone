@@ -1,7 +1,7 @@
 ---
 title: 初识 Python：从语言概览到第一个程序
 published: 2026-08-01
-description: "《Python 100 天》Day 01 的学习笔记整理：Python 的来历与优缺点、三大平台的环境安装、第一个程序的编写与运行，以及常用开发工具选型。"
+description: "Python 的来历与优缺点、三大平台的环境安装、第一个程序的编写与运行，以及常用开发工具选型。"
 category: 教程
 tags: [Python, 入门, 环境配置]
 series: "python-100-days"
@@ -13,7 +13,7 @@ draft: false
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 
-这是《Python 100 天》第一天的内容整理。第一天不讲语法，只做三件事：**认识这门语言、把环境装好、让屏幕上出现 `hello, world!`**。
+这一篇不讲语法，只做三件事：**认识这门语言、把环境装好、让屏幕上出现 `hello, world!`**。
 
 看起来简单，但这一天的选择会影响后面 99 天的体验——尤其是环境变量有没有配好、编辑器选得顺不顺手。
 

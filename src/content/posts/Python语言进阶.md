@@ -13,7 +13,7 @@ draft: false
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 
-这是《Python 100 天》Day 16～20 的学习笔记整理。五天的内容跨度很大：从数据结构与算法，一路走到函数、面向对象、迭代器和并发编程。
+这一篇的内容跨度很大：从数据结构与算法，一路走到函数、面向对象、迭代器和并发编程。
 
 原文是一份密密麻麻的提纲，这里把它重新组织成一篇可以当作**速查手册**来读的长文：知识点按主题分层，长代码放进折叠块，需要时展开，不需要时不影响阅读节奏。
 
@@ -348,6 +348,8 @@ if __name__ == '__main__':
     main()
 ```
 
+:::
+
 ::: warning 贪婪法的边界
 按「性价比」排序能快速得到满意解，但不保证是全局最优解——这正是贪婪法和动态规划的分水岭。真正的 0/1 背包问题需要用动态规划求最优。
 :::
@@ -454,6 +456,8 @@ def fib(num, temp=None):
         temp[num] = fib(num - 1, temp) + fib(num - 2, temp)
     return temp[num]
 ```
+
+:::
 
 ::: tip 一个容易忽略的细节
 原文用的是 `temp={}` 这样的可变默认参数来当缓存。它能工作，但属于典型的反模式——默认字典在函数定义时只创建一次，会在多次调用间共享。这里改成显式传入 `temp=None` 更安全。
@@ -607,6 +611,8 @@ class Record:
 
         return wrapper
 ```
+
+:::
 
 ::: info 取消装饰器
 因为被装饰函数加了 `@wraps`，可以通过 `func.__wrapped__` 拿到装饰前的原始函数或类，从而在需要时绕过装饰器。
@@ -860,6 +866,8 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+
+:::
 
 ::: note 兼容性提示
 代码用 Emoji 字符表示四种花色，在某些不支持 Emoji 的系统上可能显示为方框。
@@ -1166,6 +1174,8 @@ if __name__ == '__main__':
     main()
 ```
 
+:::
+
 ::: tip Pillow 版本差异
 老版本代码常用 `Image.ANTIALIAS`，它在 Pillow 10 中已被移除，改用 `Image.Resampling.LANCZOS`。
 :::
@@ -1417,6 +1427,8 @@ if __name__ == '__main__':
 
 `get_event_loop()` 获得默认事件循环，`gather()` 返回一个 `future` 对象，`add_done_callback()` 添加完成时的回调，`run_until_complete()` 等待协程执行结果。
 
+:::
+
 ::: note 新版本写法
 Python 3.10 起 `get_event_loop()` 已不推荐，现代写法是直接 `asyncio.run(main())`，并用 `asyncio.create_task()` 管理任务。
 :::
@@ -1459,6 +1471,8 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+
+:::
 
 ::: tip 异步 I/O vs 多进程
 当程序不需要真正的并发或并行，更多依赖异步处理和回调时，`asyncio` 是很好的选择。如果程序中有大量等待与休眠，也应该考虑它——它很适合编写没有实时数据处理需求的 Web 应用服务器。

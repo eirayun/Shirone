@@ -1,11 +1,11 @@
 ---
 title: 爬虫框架 Scrapy 简介
-published: 2026-10-18
-description: "《Python 100 天》Day 65 学习笔记：Scrapy 的组件与数据流、项目创建与目录结构，以及爬取豆瓣电影 Top250 并持久化的完整案例。"
+published: 2026-10-10
+description: "Scrapy 的组件与数据流、项目创建与目录结构，以及爬取豆瓣电影 Top250 并持久化的完整案例。"
 category: 教程
 tags: [Python, Scrapy, 爬虫]
 series: "python-100-days"
-seriesOrder: 40
+seriesOrder: 36
 
 gallery: false
 pinned: false

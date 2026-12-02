@@ -1,7 +1,7 @@
 ---
 title: 关系型数据库与 MySQL 概述：从关系模型到环境搭建
 published: 2026-09-12
-description: "《Python 100 天》Day 36 的学习笔记整理：关系模型与 ER 图、主流数据库产品，以及 MySQL 在 Windows、Linux、macOS 上的安装和基本命令。"
+description: "关系模型与 ER 图、主流数据库产品，以及 MySQL 在 Windows、Linux、macOS 上的安装和基本命令。"
 category: 教程
 tags: [MySQL, 数据库]
 series: "python-100-days"
