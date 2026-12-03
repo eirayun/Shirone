@@ -40,6 +40,14 @@ export const friendsData: FriendItem[] = [
 		siteurl: "https://m3.material.io",
 		tags: ["Design"],
 	},
+	{
+		id: 4,
+		title: "Shirone Docs",
+		imgurl: "https://docs.shirone.mysqil.com/icon.png",
+		desc: "Documentation for the Shirone blog theme",
+		siteurl: "https://docs.shirone.mysqil.com",
+		tags: ["Blog", "Theme", "Docs"],
+	},
 ];
 
 // 获取所有友情链接数据（稳定顺序，测试可复现）
