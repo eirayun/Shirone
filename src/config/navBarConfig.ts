@@ -161,7 +161,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				// LinkPresets.Tags,
 				LinkPresets.About,
 				LinkPresets.Timeline,
-				LinkPresets.GitHub,
+				// LinkPresets.GitHub,
 			],
 		},
 	],
