@@ -14,14 +14,6 @@ import type { TrackDescriptor } from "@/types/musicConfig";
  */
 export const musicTracks: readonly TrackDescriptor[] = [
 	{
-		id: "sakura",
-		title: "樱花樱花想见你",
-		artist: "优十先生",
-		cover: "assets/music/cover/sakura.webp",
-		source: "/assets/music/url/sakura.mp3",
-		duration: 241,
-	},
-	{
 		id: "future",
 		title: "To see the future",
 		artist: "楠木ともり",
