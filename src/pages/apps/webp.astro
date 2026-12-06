@@ -1,0 +1,505 @@
+---
+/**
+ * 独立图片转 WebP 工具页（/apps/webp/）。
+ * 保持完全独立的单页样式与客户端脚本，不套用主站壳层，避免与 Swup 状态耦合。
+ */
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>PNG / JPG 转 WEBP</title>
+	<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+	<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"></script>
+	<style is:inline>
+		:root {
+			--bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #fef08a 50%, #bae6fd 100%);
+			--panel-bg: rgba(255, 255, 255, 0.7);
+			--panel-border: rgba(255, 255, 255, 0.6);
+			--text-main: #4a3728;
+			--text-sub: #7c6e65;
+			--theme-color: #38bdf8;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		}
+
+		body {
+			min-height: 100vh;
+			background: var(--bg-gradient);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			color: var(--text-main);
+		}
+
+		.container {
+			width: 100%;
+			max-width: 760px;
+			text-align: center;
+		}
+
+		.header-zone {
+			margin-bottom: 30px;
+		}
+
+		.main-title {
+			font-size: 28px;
+			font-weight: 700;
+			letter-spacing: 1px;
+			margin-bottom: 8px;
+		}
+
+		.steps-desc {
+			font-size: 13px;
+			color: var(--text-sub);
+		}
+
+		.panel {
+			background: var(--panel-bg);
+			backdrop-filter: blur(16px);
+			-webkit-backdrop-filter: blur(16px);
+			border: 1px solid var(--panel-border);
+			border-radius: 24px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+			margin-bottom: 20px;
+		}
+
+		.upload-zone {
+			padding: 60px 30px;
+			cursor: pointer;
+			transition: all 0.2s;
+			outline: none;
+		}
+		.upload-zone:hover,
+		.upload-zone:focus-visible {
+			background: rgba(255, 255, 255, 0.85);
+		}
+		.upload-zone.dragover {
+			border: 2px dashed var(--theme-color);
+			background: rgba(255, 255, 255, 0.9);
+		}
+
+		.upload-icon {
+			width: 50px;
+			height: 50px;
+			margin: 0 auto 15px;
+			opacity: 0.5;
+		}
+
+		.upload-text { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+		.upload-support { font-size: 12px; color: var(--text-sub); }
+		#fileInput { display: none; }
+
+		.control-zone { padding: 24px 30px; }
+		.control-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+		.slider-container { flex: 1; min-width: 260px; display: flex; align-items: center; gap: 15px; }
+		.slider-label { font-size: 13px; color: var(--text-sub); }
+
+		.range-slider {
+			flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: rgba(0,0,0,0.06); outline: none;
+		}
+		.range-slider::-webkit-slider-thumb {
+			height: 16px; width: 16px; border-radius: 50%; background: var(--theme-color); cursor: pointer; -webkit-appearance: none;
+			box-shadow: 0 2px 6px rgba(56, 189, 248, 0.4);
+		}
+		.quality-val { font-size: 14px; font-weight: 600; min-width: 40px; text-align: left; }
+
+		.sub-info-row {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			padding-top: 12px;
+			font-size: 12px;
+			color: var(--text-sub);
+			margin-top: 15px;
+		}
+		.checkbox-container { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+		.btn {
+			padding: 10px 24px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+			background: #fff; color: var(--text-main); box-shadow: 0 2px 6px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05);
+		}
+		.btn:hover:not(:disabled) { background: rgba(255,255,255,0.9); transform: translateY(-1px); }
+		.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+		.queue-zone { width: 100%; max-height: 300px; overflow-y: auto; margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px; }
+		.queue-item {
+			display: flex; align-items: center; justify-content: space-between; padding: 12px 20px;
+			background: rgba(255,255,255,0.5); border-radius: 16px; border: 1px solid rgba(255,255,255,0.5); text-align: left;
+		}
+		.file-info { display: flex; flex-direction: column; gap: 2px; max-width: 72%; }
+		.file-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.file-size { font-size: 11px; color: var(--text-sub); }
+		.status-badge { font-size: 11px; padding: 4px 10px; border-radius: 12px; font-weight: 500; white-space: nowrap; }
+		.status-ready { background: #bbf7d0; color: #166534; }
+		.status-loading { background: #fef08a; color: #a16207; }
+		.status-error { background: #fecaca; color: #991b1b; }
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<div class="header-zone">
+			<h1 class="main-title">PNG / JPG 转 WEBP</h1>
+			<div class="steps-desc">选择图片 → 自动转换（动图仅保留首帧） → 一键打包下载</div>
+		</div>
+
+		<div class="panel upload-zone" id="dropZone" role="button" tabindex="0" aria-label="点击或拖拽图片到这里上传">
+			<svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 012.008 1.24l.885 1.77a2.25 2.25 0 002.007 1.24h1.98a2.25 2.25 0 002.007-1.24l.885-1.77a2.25 2.25 0 012.007-1.24h3.86m-18 0h18m-18 0v-4.25m0 4.25v4.25a2.25 2.25 0 002.25 2.25h13.5a2.25 2.25 0 002.25-2.25V13.5m-18 0V9.75A2.25 2.25 0 014.5 7.5h3.182c.482 0 .942.21 1.258.576l1.378 1.6c.158.183.388.288.629.288h6.553a2.25 2.25 0 012.25 2.25V13.5" />
+			</svg>
+			<div class="upload-text">点击或拖拽图片到这里</div>
+			<div class="upload-support">支持 PNG、JPG、JPEG、HEIC/HEIF 等格式</div>
+			<input type="file" id="fileInput" multiple accept="image/*,.heic,.heif" />
+		</div>
+
+		<div class="queue-zone" id="queueZone"></div>
+
+		<div class="panel control-zone">
+			<div class="control-row">
+				<div class="slider-container">
+					<span class="slider-label">质量</span>
+					<input type="range" class="range-slider" id="qualitySlider" min="1" max="100" value="80" />
+					<span class="quality-val" id="qualityNum">80%</span>
+				</div>
+				<button class="btn" id="downloadBtn" type="button" disabled>全部下载</button>
+			</div>
+
+			<div class="sub-info-row">
+				<label class="checkbox-container">
+					<input type="checkbox" id="compressCheck" checked />
+					<span>限制最大宽度 1920px (原图比例)</span>
+				</label>
+			</div>
+		</div>
+	</div>
+
+	<script is:inline>
+		const dropZone = document.getElementById("dropZone");
+		const fileInput = document.getElementById("fileInput");
+		const queueZone = document.getElementById("queueZone");
+		const qualitySlider = document.getElementById("qualitySlider");
+		const qualityNum = document.getElementById("qualityNum");
+		const downloadBtn = document.getElementById("downloadBtn");
+		const compressCheck = document.getElementById("compressCheck");
+
+		const MAX_WIDTH = 1920;
+		let sourceItems = [];
+		let currentBatchId = 0;
+		let currentConvertVersion = 0;
+		let reconvertTimer = null;
+
+		dropZone.addEventListener("click", () => fileInput.click());
+		dropZone.addEventListener("keydown", (e) => {
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault();
+				fileInput.click();
+			}
+		});
+
+		fileInput.addEventListener("change", (e) => {
+			const files = Array.from(e.target.files || []);
+			fileInput.value = "";
+			handleFileSelect(files);
+		});
+
+		dropZone.addEventListener("dragover", (e) => {
+			e.preventDefault();
+			dropZone.classList.add("dragover");
+		});
+		dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+		dropZone.addEventListener("drop", (e) => {
+			e.preventDefault();
+			dropZone.classList.remove("dragover");
+			const files = Array.from(e.dataTransfer.files || []);
+			if (files.length > 0) handleFileSelect(files);
+		});
+
+		qualitySlider.addEventListener("input", (e) => {
+			qualityNum.textContent = e.target.value + "%";
+			scheduleReconvert();
+		});
+		compressCheck.addEventListener("change", () => scheduleReconvert());
+
+		function formatKB(bytes) {
+			return (bytes / 1024).toFixed(1) + " KB";
+		}
+
+		function isHeicFile(file) {
+			const name = file.name.toLowerCase();
+			return (
+				name.endsWith(".heic") ||
+				name.endsWith(".heif") ||
+				file.type === "image/heic" ||
+				file.type === "image/heif"
+			);
+		}
+
+		function isSupportedImage(file) {
+			if (isHeicFile(file)) return true;
+			if (file.type && file.type.startsWith("image/")) return true;
+			return /\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i.test(file.name);
+		}
+
+		function createQueueItemDom(fileName, fileSize) {
+			const itemDom = document.createElement("div");
+			itemDom.className = "queue-item";
+
+			const infoDiv = document.createElement("div");
+			infoDiv.className = "file-info";
+
+			const nameSpan = document.createElement("span");
+			nameSpan.className = "file-name";
+			nameSpan.textContent = fileName;
+
+			const sizeSpan = document.createElement("span");
+			sizeSpan.className = "file-size";
+			sizeSpan.textContent = `原始大小: ${formatKB(fileSize)}`;
+
+			infoDiv.append(nameSpan, sizeSpan);
+
+			const badgeSpan = document.createElement("span");
+			badgeSpan.className = "status-badge status-loading";
+			badgeSpan.textContent = "等待中...";
+
+			itemDom.append(infoDiv, badgeSpan);
+			return { itemDom, sizeEl: sizeSpan, badgeEl: badgeSpan };
+		}
+
+		function assignUniqueNames(items) {
+			const used = new Set();
+			for (const item of items) {
+				const base = item.originalName.replace(/\.[^/.]+$/, "") || "image";
+				let candidate = `${base}.webp`;
+				let index = 1;
+				while (used.has(candidate.toLowerCase())) {
+					candidate = `${base} (${index++}).webp`;
+				}
+				used.add(candidate.toLowerCase());
+				item.outputName = candidate;
+			}
+		}
+
+		function updateDownloadState() {
+			const readyCount = sourceItems.filter((item) => item.webpBlob).length;
+			downloadBtn.disabled = readyCount === 0;
+		}
+
+		async function convertItem(item, batchId, version) {
+			if (!item.readyBlob) return;
+			item.webpBlob = null;
+			item.badgeEl.textContent = "转码WebP...";
+			item.badgeEl.className = "status-badge status-loading";
+
+			try {
+				const quality = Number(qualitySlider.value) / 100;
+				const webpBlob = await processImageToWebp(item.readyBlob, quality, compressCheck.checked);
+				if (batchId !== currentBatchId || version !== currentConvertVersion) return;
+
+				item.webpBlob = webpBlob;
+				item.badgeEl.textContent = "转换成功";
+				item.badgeEl.className = "status-badge status-ready";
+
+				let diffText = "";
+				if (item.originalSize > 0) {
+					const diffPct = Math.round((1 - webpBlob.size / item.originalSize) * 100);
+					diffText = diffPct >= 0 ? ` (节省 ${diffPct}%)` : ` (增大 ${Math.abs(diffPct)}%)`;
+				}
+				item.sizeEl.textContent = `${formatKB(item.originalSize)} → ${formatKB(webpBlob.size)}${diffText}`;
+			} catch (error) {
+				if (batchId !== currentBatchId || version !== currentConvertVersion) return;
+				console.error(error);
+				item.badgeEl.textContent = error.message === "BROWSER_NO_WEBP" ? "浏览器不支持WebP" : "转换失败";
+				item.badgeEl.className = "status-badge status-error";
+			} finally {
+				if (batchId === currentBatchId) {
+					updateDownloadState();
+				}
+			}
+		}
+
+		async function handleFileSelect(files) {
+			if (files.length === 0) return;
+
+			const batchId = ++currentBatchId;
+			currentConvertVersion++;
+			sourceItems = [];
+			queueZone.innerHTML = "";
+			downloadBtn.disabled = true;
+
+			for (const file of files) {
+				const { itemDom, sizeEl, badgeEl } = createQueueItemDom(file.name, file.size);
+				queueZone.appendChild(itemDom);
+
+				const item = {
+					originalName: file.name,
+					originalSize: file.size,
+					readyBlob: null,
+					webpBlob: null,
+					outputName: "",
+					sizeEl,
+					badgeEl
+				};
+				sourceItems.push(item);
+
+				if (!isSupportedImage(file)) {
+					badgeEl.textContent = "不支持的格式";
+					badgeEl.className = "status-badge status-error";
+					continue;
+				}
+
+				try {
+					if (isHeicFile(file)) {
+						if (typeof heic2any === "undefined") {
+							throw new Error("HEIC 解码库未加载");
+						}
+						badgeEl.textContent = "解析HEIC...";
+						const result = await heic2any({ blob: file, toType: "image/png" });
+						if (batchId !== currentBatchId) return;
+						item.readyBlob = Array.isArray(result) ? result[0] : result;
+					} else {
+						item.readyBlob = file;
+					}
+
+					await convertItem(item, batchId, currentConvertVersion);
+					if (batchId !== currentBatchId) return;
+				} catch (error) {
+					if (batchId !== currentBatchId) return;
+					console.error(error);
+					badgeEl.textContent = "转换失败";
+					badgeEl.className = "status-badge status-error";
+				}
+			}
+
+			if (batchId === currentBatchId) {
+				assignUniqueNames(sourceItems);
+				updateDownloadState();
+			}
+		}
+
+		function scheduleReconvert() {
+			if (sourceItems.length === 0) return;
+			clearTimeout(reconvertTimer);
+			reconvertTimer = setTimeout(() => {
+				reconvertAll();
+			}, 180);
+		}
+
+		async function reconvertAll() {
+			const batchId = currentBatchId;
+			const version = ++currentConvertVersion;
+			downloadBtn.disabled = true;
+
+			for (const item of sourceItems) {
+				if (batchId !== currentBatchId || version !== currentConvertVersion) return;
+				if (item.readyBlob) {
+					await convertItem(item, batchId, version);
+				}
+			}
+
+			if (batchId === currentBatchId) {
+				assignUniqueNames(sourceItems);
+				updateDownloadState();
+			}
+		}
+
+		function processImageToWebp(blob, quality, limitWidth) {
+			return new Promise((resolve, reject) => {
+				const objectUrl = URL.createObjectURL(blob);
+				const img = new Image();
+
+				img.onload = function () {
+					URL.revokeObjectURL(objectUrl);
+					const canvas = document.createElement("canvas");
+					const ctx = canvas.getContext("2d");
+
+					let targetWidth = img.naturalWidth || img.width;
+					let targetHeight = img.naturalHeight || img.height;
+
+					if (limitWidth && targetWidth > MAX_WIDTH) {
+						targetHeight = Math.round((MAX_WIDTH / targetWidth) * targetHeight);
+						targetWidth = MAX_WIDTH;
+					}
+
+					canvas.width = targetWidth;
+					canvas.height = targetHeight;
+					ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+					canvas.toBlob((outBlob) => {
+						if (!outBlob) {
+							reject(new Error("Canvas 转 Blob 失败"));
+							return;
+						}
+						if (outBlob.type !== "image/webp") {
+							reject(new Error("BROWSER_NO_WEBP"));
+							return;
+						}
+						resolve(outBlob);
+					}, "image/webp", quality);
+				};
+
+				img.onerror = () => {
+					URL.revokeObjectURL(objectUrl);
+					reject(new Error("图片加载失败"));
+				};
+
+				img.src = objectUrl;
+			});
+		}
+
+		function triggerDownload(blob, filename) {
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement("a");
+			a.href = url;
+			a.download = filename;
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			setTimeout(() => URL.revokeObjectURL(url), 1000);
+		}
+
+		downloadBtn.addEventListener("click", async () => {
+			assignUniqueNames(sourceItems);
+			const readyItems = sourceItems.filter((item) => item.webpBlob);
+			if (readyItems.length === 0) return;
+
+			if (readyItems.length === 1) {
+				triggerDownload(readyItems[0].webpBlob, readyItems[0].outputName);
+				return;
+			}
+
+			if (typeof JSZip === "undefined") {
+				alert("打包组件尚未加载成功，请检查网络连接后刷新重试。");
+				return;
+			}
+
+			const prevText = downloadBtn.textContent;
+			downloadBtn.disabled = true;
+			downloadBtn.textContent = "打包中...";
+
+			try {
+				const zip = new JSZip();
+				readyItems.forEach((item) => {
+					zip.file(item.outputName, item.webpBlob);
+				});
+				const content = await zip.generateAsync({ type: "blob" });
+				triggerDownload(content, "webp_export.zip");
+			} catch (error) {
+				console.error(error);
+				alert("ZIP 打包失败，请重试。");
+			} finally {
+				downloadBtn.textContent = prevText;
+				updateDownloadState();
+			}
+		});
+	</script>
+</body>
+</html>

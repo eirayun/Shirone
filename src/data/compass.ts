@@ -91,6 +91,12 @@ export const compassData: CompassShelf[] = [
 		icon: "material-symbols:build-outline-rounded",
 		entries: [
 			{
+				label: "Pic to WebP",
+				href: "/apps/webp/",
+				note: "PNG / JPG / HEIC 转 WebP",
+				icon: "material-symbols:image-outline-rounded",
+			},
+			{
 				label: "Squoosh",
 				href: "https://squoosh.app",
 				note: "Image compression & conversion",
