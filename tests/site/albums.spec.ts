@@ -153,6 +153,10 @@ test.describe("相册聚合页", () => {
 			const expandPill = firstDay.locator(".photo-memories__more-expand");
 			const collapsePill = firstDay.locator(".photo-memories__more-collapse");
 			await expect(trigger).toBeVisible();
+			await expect(trigger.locator(".photo-memories__card-name")).toBeVisible();
+			await expect(
+				trigger.locator(".photo-memories__card-name"),
+			).not.toHaveText("");
 			await expect(expandPill).toBeVisible();
 			await expect(expandPill).toContainText(`+${totalInDay - 4}`);
 			await expect(collapsePill).toBeHidden();

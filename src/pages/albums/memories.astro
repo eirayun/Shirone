@@ -218,18 +218,22 @@ function yearLabel(value: string): string {
 													for={day.moreId}
 													class="photo-memories__more-trigger"
 												>
-													<img
-														class="photo-memories__img"
-														src={url(day.morePhoto.src)}
-														alt=""
-														loading="lazy"
-														decoding="async"
-														referrerpolicy="no-referrer"
-													/>
-													<span
-														class="photo-memories__more-pill photo-memories__more-expand"
-														aria-hidden="true"
-													>
+															<img
+																class="photo-memories__img"
+																src={url(day.morePhoto.src)}
+																alt=""
+																loading="lazy"
+																decoding="async"
+																referrerpolicy="no-referrer"
+															/>
+															<span class="photo-memories__card-shade" aria-hidden="true"></span>
+															<span class="photo-memories__card-name">
+																{photoTitle(day.morePhoto)}
+															</span>
+															<span
+																class="photo-memories__more-pill photo-memories__more-expand"
+																aria-hidden="true"
+															>
 														<span class="photo-memories__more-count">
 															+{day.remaining}
 														</span>
