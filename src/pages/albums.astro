@@ -1,10 +1,9 @@
 ---
-import AlbumSection from "@components/organisms/AlbumSection.svelte";
+import PhotoHub from "@components/organisms/PhotoHub.svelte";
 import I18nKey from "@i18n/i18nKey";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { collectLifeAlbum, mergeAlbumsWithLife } from "@utils/album-life";
-import { scanVisibleAlbums, toAlbumIndexItem } from "@utils/album-scanner";
 import { resolveI18nText } from "@utils/i18n-utils";
+import { getPhotoLibrary } from "@utils/photo-library";
 import { albumsConfig } from "@/config/albumsConfig";
 
 if (!albumsConfig.enable) {
@@ -16,21 +15,15 @@ const pageDescription = resolveI18nText(
 	albumsConfig.description,
 	I18nKey.albumsBanner,
 );
-
-const lifeAlbum = albumsConfig.life.enable
-	? await collectLifeAlbum({
-			title: resolveI18nText(albumsConfig.life.title, I18nKey.albumLife),
-			description: resolveI18nText(
-				albumsConfig.life.description,
-				I18nKey.albumLifeBanner,
-			),
-		})
-	: undefined;
-const albums = mergeAlbumsWithLife(scanVisibleAlbums(), lifeAlbum).map(
-	toAlbumIndexItem,
-);
+const { photos, categories } = await getPhotoLibrary();
 ---
 
 <MainGridLayout title={pageTitle} description={pageDescription} page="albums">
-	<AlbumSection {albums} title={pageTitle} subtitle={pageDescription} client:visible />
+	<PhotoHub
+		{photos}
+		{categories}
+		title={pageTitle}
+		subtitle={pageDescription}
+		client:visible
+	/>
 </MainGridLayout>

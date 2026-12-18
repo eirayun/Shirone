@@ -3,7 +3,7 @@ title: Mac 版 Steam《星露谷物语》启动闪退排查与解决指南
 published: 2026-12-16
 description: "从终端捕获真实崩溃日志，定位 ~/.config 目录权限被 root 占用的问题，逐步修复 Mac 版 Steam《星露谷物语》点击开始游戏后闪退的故障。"
 
-category: 教程
+category: 日常
 tags: [Mac, Steam, 星露谷物语, 故障排查]
 
 gallery: false

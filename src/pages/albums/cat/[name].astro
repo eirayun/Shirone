@@ -1,0 +1,391 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import Icon from "@iconify/svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { photoTitle } from "@utils/photo-display";
+import { getPhotoLibrary, type LibraryPhoto } from "@utils/photo-library";
+import { url } from "@utils/url-utils";
+import { albumsConfig } from "@/config/albumsConfig";
+
+if (!albumsConfig.enable) {
+	return Astro.redirect("/404/");
+}
+
+export async function getStaticPaths() {
+	if (!albumsConfig.enable) return [];
+	const { photos, categories } = await getPhotoLibrary();
+	return categories.map((category) => ({
+		params: { name: category.name },
+		props: {
+			name: category.name,
+			photos: photos.filter((photo) => photo.category === category.name),
+		},
+	}));
+}
+
+interface Props {
+	name: string;
+	photos: LibraryPhoto[];
+}
+
+const { name, photos } = Astro.props as Props;
+const pageTitle = `${name} · ${i18n(I18nKey.albums)}`;
+const latestDate = photos.find((photo) => photo.date)?.date ?? "";
+const pageDescription = `${photos.length} ${i18n(I18nKey.albumsPhotos)}${latestDate ? ` · ${latestDate}` : ""}`;
+const primaryLocation =
+	photos.find((photo) => photo.location)?.location ?? name;
+const tags = [
+	...new Set(photos.flatMap((photo) => photo.tags).filter(Boolean)),
+].slice(0, 2);
+const collage = photos.slice(0, 3);
+const glow = collage[1]?.src ?? collage[0]?.src ?? "";
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription} page="albums">
+	<div class="photo-category">
+		<header class="photo-category__hero">
+			{glow && (
+				<div class="photo-category__glow" aria-hidden="true">
+					<img
+						src={url(glow)}
+						alt=""
+						loading="lazy"
+						decoding="async"
+						referrerpolicy="no-referrer"
+					/>
+				</div>
+			)}
+			<span class="photo-category__watermark" aria-hidden="true">{name}</span>
+
+			{collage.length > 0 && (
+				<div class="photo-category__collage" aria-hidden="true">
+					{collage.map((photo, index) => (
+						<span class={`photo-category__polaroid photo-category__polaroid--${index + 1}`}>
+							<img
+								src={url(photo.src)}
+								alt=""
+								loading="lazy"
+								decoding="async"
+								referrerpolicy="no-referrer"
+							/>
+						</span>
+					))}
+				</div>
+			)}
+
+			<div class="photo-category__hero-body">
+				<a class="photo-category__back" href={url("/albums/")}>
+					<Icon icon="material-symbols:arrow-back-rounded" aria-hidden="true" />
+					<span>{i18n(I18nKey.albumsBack)}</span>
+				</a>
+
+				<div class="photo-category__heading">
+					<h1 class="photo-category__title">{name}</h1>
+					{latestDate && (
+						<p class="photo-category__sub">
+							{latestDate}{primaryLocation ? ` · ${primaryLocation}` : ""}
+						</p>
+					)}
+				</div>
+
+				<p class="photo-category__desc">{i18n(I18nKey.albumsBanner)}</p>
+
+				<ul class="photo-category__meta">
+					<li>
+						<Icon icon="material-symbols:photo-camera-outline-rounded" aria-hidden="true" />
+						<span>{photos.length} {i18n(I18nKey.albumsPhotos)}</span>
+					</li>
+					{latestDate && (
+						<li>
+							<Icon icon="material-symbols:calendar-today-rounded" aria-hidden="true" />
+							<span>{latestDate}</span>
+						</li>
+					)}
+					{primaryLocation && (
+						<li>
+							<Icon icon="material-symbols:location-on-outline-rounded" aria-hidden="true" />
+							<span>{primaryLocation}</span>
+						</li>
+					)}
+					{tags.map((tag) => (
+						<li>
+							<Icon icon="material-symbols:sell-outline-rounded" aria-hidden="true" />
+							<span>{tag}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</header>
+
+		{photos.length > 0 ? (
+			<div class="photo-category__grid">
+				{photos.map((photo) => (
+					<a class="photo-category__card" href={url(`/albums/${photo.slug}/`)}>
+						<img
+							class="photo-category__img"
+							src={url(photo.src)}
+							alt={photo.alt || photoTitle(photo)}
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						/>
+						<span class="photo-category__overlay" aria-hidden="true"></span>
+						<span class="photo-category__info">
+							<span class="photo-category__name">{photoTitle(photo)}</span>
+							<span class="photo-category__meta-line">
+								{photo.date ?? i18n(I18nKey.albumsUndated)}{photo.location
+									? ` · ${photo.location}`
+									: ""}
+							</span>
+						</span>
+					</a>
+				))}
+			</div>
+		) : (
+			<div class="photo-category__empty">
+				<Icon icon="material-symbols:photo-library-outline-rounded" aria-hidden="true" />
+				<span>{i18n(I18nKey.albumsNoResults)}</span>
+			</div>
+		)}
+	</div>
+</MainGridLayout>
+
+<style lang="stylus">
+.photo-category
+	display: grid
+	gap: 1.25rem
+	padding-bottom: 2rem
+	&__hero
+		position: relative
+		display: grid
+		align-items: center
+		min-height: 13.75rem
+		overflow: hidden
+		padding: 1.5rem
+		border-radius: var(--shape-corner-l)
+		background: var(--card-bg)
+	&__glow
+		position: absolute
+		top: 0
+		right: 0
+		bottom: 0
+		left: 40%
+		z-index: 0
+		overflow: hidden
+		pointer-events: none
+		-webkit-mask-image: unquote("linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 30%, rgb(0 0 0 / 0.85) 68%, #000 100%)")
+		mask-image: unquote("linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 30%, rgb(0 0 0 / 0.85) 68%, #000 100%)")
+		@media (max-width: 40rem)
+			left: 0
+		&::after
+			position: absolute
+			inset: 0
+			background: unquote("linear-gradient(to bottom, color-mix(in srgb, var(--card-bg) 15%, transparent) 0%, color-mix(in srgb, var(--card-bg) 35%, transparent) 100%)")
+			content: ""
+		img
+			position: absolute
+			inset: 0
+			display: block
+			width: 100%
+			height: 100%
+			object-fit: cover
+			object-position: center 45%
+			opacity: 0.55
+			filter: blur(14px) brightness(1.12) saturate(1.15)
+			transform: scale(1.12)
+	&__watermark
+		position: absolute
+		top: 0.5rem
+		right: 1.25rem
+		z-index: 2
+		color: var(--on-surface)
+		font-size: clamp(4rem, 8vw, 7.5rem)
+		font-weight: 700
+		letter-spacing: 0.08em
+		line-height: 1
+		white-space: nowrap
+		opacity: 0.08
+		pointer-events: none
+		user-select: none
+	&__collage
+		position: absolute
+		top: 50%
+		right: 1.75rem
+		z-index: 2
+		display: flex
+		align-items: center
+		justify-content: center
+		width: 16rem
+		height: 11rem
+		transform: translateY(-50%)
+		pointer-events: none
+		@media (max-width: 64rem)
+			display: none
+	&__polaroid
+		position: absolute
+		display: block
+		padding: 2px
+		border: 0.5px solid var(--outline-variant)
+		border-radius: 8px
+		background: var(--card-bg)
+		box-shadow: 0 10px 22px rgb(0 0 0 / 0.18)
+		img
+			display: block
+			width: 6.5rem
+			height: 5.2rem
+			border-radius: 6px
+			object-fit: cover
+		&--1
+			transform: translate(-4.8rem, 0.5rem) rotate(-11deg)
+		&--2
+			z-index: 2
+			transform: scale(1.2) rotate(2deg)
+		&--3
+			transform: translate(4.8rem, 0.5rem) rotate(10deg)
+	&__hero-body
+		position: relative
+		z-index: 3
+		display: grid
+		justify-items: start
+		gap: 0.875rem
+		max-width: min(100%, 40rem)
+	&__back
+		display: inline-flex
+		align-items: center
+		gap: 0.3rem
+		padding: 0.35rem 0.85rem
+		border: 1px solid var(--outline-variant)
+		border-radius: var(--shape-corner-full)
+		background: var(--card-bg)
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-large)
+		line-height: 1.5
+		text-decoration: none
+		> :global(svg)
+			width: 1rem
+			height: 1rem
+		&:hover
+			border-color: var(--outline)
+			color: var(--on-surface)
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+	&__heading
+		display: flex
+		flex-wrap: wrap
+		align-items: baseline
+		gap: 0.425rem 0.875rem
+	&__title
+		margin: 0
+		color: var(--on-surface)
+		font: var(--m3e-type-display-medium)
+		font-weight: 700
+		line-height: 1.2
+	&__sub
+		margin: 0
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-title-small)
+		letter-spacing: 0.04em
+	&__desc
+		margin: 0
+		max-width: 34rem
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-medium)
+		line-height: 1.8
+	&__meta
+		display: flex
+		flex-wrap: wrap
+		gap: 0.5rem
+		margin: 0.25rem 0 0
+		padding: 0
+		list-style: none
+		li
+			display: inline-flex
+			align-items: center
+			gap: 0.35rem
+			padding: 0.3rem 0.7rem
+			border: 1px solid var(--outline-variant)
+			border-radius: var(--shape-corner-m)
+			background: var(--card-bg)
+			color: var(--on-surface-variant)
+			font: var(--m3e-type-label-medium)
+			white-space: nowrap
+			> :global(svg)
+				width: 1rem
+				height: 1rem
+	&__grid
+		display: grid
+		grid-template-columns: minmax(0, 1fr)
+		gap: 1rem
+		@media (min-width: 40rem)
+			grid-template-columns: repeat(2, minmax(0, 1fr))
+		@media (min-width: 64rem)
+			grid-template-columns: repeat(3, minmax(0, 1fr))
+	&__card
+		position: relative
+		display: block
+		aspect-ratio: 4 / 3
+		overflow: hidden
+		border-radius: var(--shape-corner-l)
+		background: var(--surface-container-high)
+		color: #fff
+		text-decoration: none
+		transition: transform var(--m3e-duration-short) var(--m3e-easing-standard)
+		&:hover
+			.photo-category__img
+				transform: scale(1.04)
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+	&__img
+		position: absolute
+		inset: 0
+		display: block
+		width: 100%
+		height: 100%
+		object-fit: cover
+		transition: transform var(--m3e-duration-medium) var(--m3e-easing-standard)
+	&__overlay
+		position: absolute
+		inset: 0
+		background: unquote("linear-gradient(to top, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.16) 42%, transparent 68%)")
+	&__info
+		position: absolute
+		inset: auto 0 0 0
+		z-index: 1
+		display: grid
+		gap: 0.1rem
+		padding: 0.85rem 1rem
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.55)
+	&__name
+		overflow: hidden
+		color: #fff
+		font: var(--m3e-type-title-medium)
+		font-weight: 600
+		text-overflow: ellipsis
+		white-space: nowrap
+	&__meta-line
+		overflow: hidden
+		color: unquote("rgb(255 255 255 / 0.82)")
+		font: var(--m3e-type-body-small)
+		text-overflow: ellipsis
+		white-space: nowrap
+	&__empty
+		display: grid
+		justify-items: center
+		gap: 0.75rem
+		padding: 3rem 1rem
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-medium)
+		> :global(svg)
+			width: 2rem
+			height: 2rem
+
+@media (prefers-reduced-motion: reduce)
+	.photo-category__card,
+	.photo-category__img
+		transition: none
+	.photo-category__card:hover .photo-category__img
+		transform: none
+</style>

@@ -4,7 +4,7 @@ Create one directory per album under `public/images/albums/<id>/`.
 
 ## Generated Life album
 
-`/albums/life/` is generated from body images in explicitly selected blog posts and attached images in explicitly selected moments; it is not a directory under `public/images/albums/`. Set `gallery: true` in a post or moment's frontmatter to include all of its images. Entries without `gallery: true` are excluded, and encrypted posts and moments never contribute images.
+Photos from explicitly selected blog posts and moments are merged into the unified `/albums/` gallery and `/albums/memories/` timeline; they are not stored in a directory under `public/images/albums/`. Set `gallery: true` in a post or moment's frontmatter to include all of its images. Entries without `gallery: true` are excluded, and encrypted posts and moments never contribute images.
 
 Use the optional post-level `location` as the default place for every extracted photo, and `galleryPhotos` to override individual sources:
 
@@ -21,7 +21,7 @@ galleryPhotos:
     exclude: true
 ```
 
-`src` is matched against the rendered image source after normalizing relative paths. Images inside `.no-album`, `.no-gallery`, or `.no-enhance` containers are never collected. The album keeps the normal album card style and adds location/tag filters plus timeline and shuffle views above the masonry gallery.
+`src` is matched against the rendered image source after normalizing relative paths. Images inside `.no-album`, `.no-gallery`, or `.no-enhance` containers are never collected. Collected photos appear in the `/albums/` carousel, category cards and in-page search/tag results, on the `/albums/memories/` timeline, and on individual `/albums/<slug>/` detail pages.
 
 Each directory needs an `info.json` file. Local albums use `cover.webp` or `cover.jpg` and automatically scan the remaining image files; keep the cover file out of the numbered photo sequence. If a basename has both a WebP and another image extension, the WebP file is selected. Filenames such as `sunset_beach.webp` expose `beach` as a photo tag.
 

@@ -335,10 +335,10 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 | `src/components/organisms/ProtectedMoment.svelte` | 受保护动态编排：复用 PasswordGate 解密 JSON 载荷，解锁后恢复 MomentCard 与 Markdown/图片运行时 |
 | `src/components/molecules/SkillCard.svelte` | 技能单项展示：图标、说明、离散等级标签与四段语义化 meter，不使用伪精确百分比 |
 | `src/components/organisms/SkillSection.svelte` | 技能页编排：消费传入的技能数据与分类清单，过滤关闭项并提供分类 chips 筛选 |
-| `src/components/molecules/AlbumCard.astro` / `AlbumCard.svelte` | 相册索引卡片（静态 SSR / 交互增强版本） |
-| `src/components/organisms/AlbumSection.svelte` | 相册索引页编排（筛选、排序与卡片列表） |
-| `src/components/organisms/AlbumGallery.svelte` | 相册详情画廊（grid / masonry、方向排序、原始比例与 Fancybox） |
-| `src/components/organisms/PasswordGate.svelte` / `ProtectedAlbum.svelte` | 受保护相册解锁与解密后的画廊编排；解锁后复用 AlbumGallery |
+| `src/components/organisms/PhotoHub.svelte` | 相册聚合页编排（随机轮播、页内搜索与标签筛选结果、回忆横幅、分类卡片） |
+| `src/pages/albums/[slug].astro` / `cat/[name].astro` / `memories.astro` | 单张照片详情（JSON-LD Photograph）、分类照片页与按年/日时间轴 |
+| `src/utils/photo-library.ts` / `photo-display.ts` | 统一照片库（Life 自动收集 + 本地相册扫描）与客户端安全展示辅助 |
+| `src/components/organisms/PasswordGate.svelte` | 通用密码门控（受保护文章与动态复用） |
 | `src/utils/markdown-processor.mjs` | 站点统一 markdown 插件链（astro.config 与构建期离线渲染共用） |
 | `src/utils/layout-mode.ts` | 文章列表布局模式（list/grid）：访客偏好存取、FLIP 切换动效 |
 | `src/utils/masonry.ts` | 瀑布流打包（grid row-span + 最短列分配，无绝对定位） |

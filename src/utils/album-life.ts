@@ -2,10 +2,7 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import {
-	albumPhotoSourceKey,
-	isLifeAlbumEntry,
-} from "@utils/album-life-rules";
+import { albumPhotoSourceKey, isLifeAlbumEntry } from "@utils/album-life-rules";
 import { readImageExifTakenAt } from "@utils/album-photo-date";
 import { resolveAsset, resolveImageAsset } from "@utils/asset-utils";
 import { getSortedMoments, getSortedPosts } from "@utils/content-utils";
@@ -125,7 +122,13 @@ export async function collectLifeAlbum({
 				if (seen.has(key)) continue;
 				seen.add(key);
 
-				const title = image.alt || moment.location || moment.tags[0] || "Moment";
+				const rawAlt = image.alt?.trim() ?? "";
+				const genericAlt = /^photo\s*\d*$/i.test(rawAlt);
+				const title =
+					(!genericAlt && rawAlt) ||
+					moment.location ||
+					moment.tags[0] ||
+					"Moment";
 				photos.push({
 					id: `life-moment-${createHash("sha1")
 						.update(`${moment.id}:${key}`)
@@ -158,17 +161,4 @@ export async function collectLifeAlbum({
 		hidden: false,
 		photos,
 	};
-}
-
-export function mergeAlbumsWithLife(
-	albums: AlbumGroup[],
-	lifeAlbum?: AlbumGroup,
-): AlbumGroup[] {
-	const sortedAlbums = [...albums].sort(
-		(a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
-	);
-	if (!lifeAlbum) {
-		return sortedAlbums;
-	}
-	return [lifeAlbum, ...sortedAlbums.filter((album) => album.id !== lifeAlbum.id)];
 }

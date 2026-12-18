@@ -1,11 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type {
-	AlbumGroup,
-	AlbumIndexItem,
-	AlbumLayout,
-	AlbumPhoto,
-} from "@/types/album";
+import type { AlbumGroup, AlbumLayout, AlbumPhoto } from "@/types/album";
 
 const ALBUM_ROOT = path.resolve(process.cwd(), "public/images/albums");
 const IMAGE_EXTENSIONS = new Set([
@@ -213,17 +208,4 @@ export function scanAllAlbums(): AlbumGroup[] {
 
 export function scanVisibleAlbums(): AlbumGroup[] {
 	return scanAllAlbums().filter((album) => !album.hidden);
-}
-
-export function toAlbumIndexItem(album: AlbumGroup): AlbumIndexItem {
-	const { photos, password, ...metadata } = album;
-	return {
-		...metadata,
-		photoCount: photos.length,
-		protected: Boolean(password),
-	};
-}
-
-export function findAlbum(id: string): AlbumGroup | undefined {
-	return scanAllAlbums().find((album) => album.id === id);
 }

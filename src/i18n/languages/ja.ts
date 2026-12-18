@@ -122,15 +122,28 @@ export const ja: Translation = {
 
 	[Key.albums]: "アルバム",
 	[Key.albumsBanner]: "場所、人、過ぎゆく瞬間を集めたビジュアルアーカイブ。",
+	[Key.albumsOverview]:
+		"{photos}枚の写真、{categories}個のカテゴリ、{subtitle}",
 	[Key.albumsNoResults]: "条件に合うアルバムがありません",
-	[Key.albumsCounts]: "個のアルバム",
+	[Key.albumsNoPhotos]: "条件に合う写真が見つかりません",
+	[Key.albumsSearchPlaceholder]: "タイトル・場所・タグを検索…",
+	[Key.albumsFilterResults]: "絞り込み結果",
 	[Key.albumsBack]: "アルバムに戻る",
 	[Key.albumsPhotos]: "枚",
+	[Key.albumsCities]: "都市",
+	[Key.albumsYearLabel]: "{year}年",
+	[Key.albumsMorePhotos]: "他に {count} 枚の写真",
+	[Key.albumsCollapse]: "折りたたむ",
+	[Key.albumsExpand]: "展開",
 	[Key.albumLife]: "ライフフォト",
-	[Key.albumLifeBanner]: "生活・旅行・写真の記事とモーメントから自動で集めた写真。",
+	[Key.albumLifeBanner]:
+		"生活・旅行・写真の記事とモーメントから自動で集めた写真。",
 	[Key.albumsAllPhotos]: "すべての写真",
-	[Key.albumsTimeline]: "タイムライン",
-	[Key.albumsRandom]: "ランダム",
+	[Key.albumsMemoriesLabel]: "MEMORIES",
+	[Key.albumsMemoriesTitle]: "思い出",
+	[Key.albumsMemoriesBanner]:
+		"どこまでも続く時間軸が、すべての光と瞬間をつなぐ。",
+	[Key.albumsMemoriesEnter]: "タイムラインへ",
 	[Key.albumsUndated]: "日付なし",
 	[Key.albumPasswordTitle]: "このアルバムは保護されています",
 	[Key.albumPasswordDescription]:

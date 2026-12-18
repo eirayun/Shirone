@@ -33,8 +33,3 @@ export type AlbumGroup = {
 	passwordHint?: string;
 	photos: AlbumPhoto[];
 };
-
-export type AlbumIndexItem = Omit<AlbumGroup, "photos" | "password"> & {
-	photoCount: number;
-	protected: boolean;
-};

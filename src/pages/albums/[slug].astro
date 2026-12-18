@@ -1,0 +1,211 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import Icon from "@iconify/svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { photoTitle } from "@utils/photo-display";
+import { getPhotoLibrary, type LibraryPhoto } from "@utils/photo-library";
+import { url } from "@utils/url-utils";
+import { albumsConfig } from "@/config/albumsConfig";
+
+export async function getStaticPaths() {
+	if (!albumsConfig.enable) return [];
+	const { photos } = await getPhotoLibrary();
+	return photos.map((photo, index) => ({
+		params: { slug: photo.slug },
+		props: {
+			photo,
+			prev: photos[index - 1] ?? null,
+			next: photos[index + 1] ?? null,
+		},
+	}));
+}
+
+interface Props {
+	photo: LibraryPhoto;
+	prev: LibraryPhoto | null;
+	next: LibraryPhoto | null;
+}
+
+const { photo, prev, next } = Astro.props as Props;
+const title = photoTitle(photo);
+const description = photo.location || title;
+const displayDate = photo.date;
+const safeSrc = url(photo.src);
+const backHref = url("/albums/");
+const photographLd = {
+	"@context": "https://schema.org",
+	"@type": "Photograph",
+	name: title,
+	contentUrl: safeSrc,
+	image: safeSrc,
+	datePublished: displayDate,
+	inLanguage: "zh-CN",
+	...(photo.location
+		? { contentLocation: { "@type": "Place", name: photo.location } }
+		: {}),
+	...(photo.postUrl ? { subjectOf: photo.postUrl } : {}),
+};
+---
+
+<MainGridLayout
+	title={title}
+	description={description}
+	ogImage={safeSrc}
+	page="albums"
+>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(photographLd)}></script>
+	<article class="photo-detail">
+		<header class="photo-detail__head">
+			<a class="photo-detail__back" href={backHref}>
+				<Icon icon="material-symbols:arrow-back-rounded" aria-hidden="true" />
+				<span>{i18n(I18nKey.albumsBack)}</span>
+			</a>
+			<h1 class="photo-detail__title">{title}</h1>
+			<div class="photo-detail__meta">
+				<span class="photo-detail__meta-item">
+					<Icon icon="material-symbols:calendar-today-rounded" aria-hidden="true" />
+					<span>{displayDate ?? i18n(I18nKey.albumsUndated)}</span>
+				</span>
+				{photo.location && (
+					<span class="photo-detail__meta-item">
+						<Icon icon="material-symbols:location-on-rounded" aria-hidden="true" />
+						<span>{photo.location}</span>
+					</span>
+				)}
+				<a
+					class="photo-detail__meta-item photo-detail__category"
+					href={url(`/albums/?cat=${encodeURIComponent(photo.category)}`)}
+				>
+					<Icon icon="material-symbols:photo-library-outline-rounded" aria-hidden="true" />
+					<span>{photo.category}</span>
+				</a>
+			</div>
+		</header>
+
+		<figure class="photo-detail__frame">
+			<img
+				src={safeSrc}
+				alt={photo.alt || title}
+				width={photo.width}
+				height={photo.height}
+				loading="eager"
+				decoding="async"
+				referrerpolicy="no-referrer"
+			/>
+		</figure>
+
+		<nav class="photo-detail__nav" aria-label={i18n(I18nKey.albums)}>
+			{prev ? (
+				<a class="photo-detail__nav-link" href={url(`/albums/${prev.slug}/`)}>
+					<span class="photo-detail__nav-label">← {i18n(I18nKey.previousImage)}</span>
+					<strong>{photoTitle(prev)}</strong>
+				</a>
+			) : (
+				<span></span>
+			)}
+			{next && (
+				<a class="photo-detail__nav-link photo-detail__nav-link--next" href={url(`/albums/${next.slug}/`)}>
+					<span class="photo-detail__nav-label">{i18n(I18nKey.nextImage)} →</span>
+					<strong>{photoTitle(next)}</strong>
+				</a>
+			)}
+		</nav>
+	</article>
+</MainGridLayout>
+
+<style lang="stylus">
+.photo-detail
+	display: grid
+	gap: 1.5rem
+	padding-bottom: 2rem
+	&__head
+		display: grid
+		justify-items: center
+		gap: 0.5rem
+		padding-top: 1rem
+		text-align: center
+	&__back
+		display: inline-flex
+		align-items: center
+		gap: 0.25rem
+		margin-bottom: 0.25rem
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-large)
+		text-decoration: none
+		> :global(svg)
+			width: 1rem
+			height: 1rem
+		&:hover
+			color: var(--on-surface)
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+	&__title
+		margin: 0
+		color: var(--on-surface)
+		font: var(--m3e-type-headline-medium)
+	&__meta
+		display: flex
+		flex-wrap: wrap
+		justify-content: center
+		gap: 0.5rem 1rem
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-small)
+	&__meta-item
+		display: inline-flex
+		align-items: center
+		gap: 0.3rem
+		color: inherit
+		text-decoration: none
+		> :global(svg)
+			width: 1.05rem
+			height: 1.05rem
+	&__category
+		border-bottom: 1px dotted var(--outline)
+		color: var(--on-surface)
+		&:hover
+			border-color: var(--on-surface)
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+	&__frame
+		display: flex
+		justify-content: center
+		margin: 0
+		padding: 0
+		background: transparent
+		img
+			display: block
+			max-width: 100%
+			height: auto
+			max-height: 78vh
+			border-radius: var(--shape-corner-l)
+			object-fit: contain
+	&__nav
+		display: flex
+		justify-content: space-between
+		gap: 1rem
+	&__nav-link
+		display: grid
+		gap: 0.2rem
+		max-width: 48%
+		color: var(--on-surface)
+		text-decoration: none
+		strong
+			overflow: hidden
+			font: var(--m3e-type-title-medium)
+			text-overflow: ellipsis
+			white-space: nowrap
+		&:hover strong
+			text-decoration: underline
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+		&--next
+			margin-left: auto
+			text-align: right
+	&__nav-label
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-medium)
+</style>

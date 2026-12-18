@@ -5,7 +5,7 @@ export const albumsConfig: AlbumsConfig = withUserConfig("albums", {
 	enable: true,
 	title: "$t:albums",
 	description: "$t:albumsBanner",
-	// 由 gallery: true 的文章与 Moments 自动汇总成的 Life 照片集（/albums/life/）。
+	// 由 gallery: true 的文章与 Moments 自动汇总成的 Life 照片集，并入 /albums/ 聚合页。
 	life: {
 		enable: true,
 		title: "$t:albumLife",

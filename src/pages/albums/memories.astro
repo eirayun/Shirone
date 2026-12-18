@@ -1,0 +1,673 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import Icon from "@iconify/svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { photoCity, photoTitle } from "@utils/photo-display";
+import { getPhotoLibrary, type LibraryPhoto } from "@utils/photo-library";
+import { url } from "@utils/url-utils";
+import { albumsConfig } from "@/config/albumsConfig";
+
+if (!albumsConfig.enable) {
+	return Astro.redirect("/404/");
+}
+
+const { photos } = await getPhotoLibrary();
+const pageTitle = i18n(I18nKey.albumsMemoriesTitle);
+const pageDescription = i18n(I18nKey.albumsMemoriesBanner);
+
+/** 单行显示 4 张：超过 4 张时第 4 张作为“更多”入口，点击后在下一行展开其余照片。 */
+const ROW_SIZE = 4;
+
+type DayGroup = { date: string; photos: LibraryPhoto[]; cities: string[] };
+type YearGroup = { year: string; count: number; days: DayGroup[] };
+
+const groups: YearGroup[] = [];
+for (const photo of photos) {
+	const year = photo.date?.slice(0, 4) ?? "";
+	let group = groups.find((item) => item.year === year);
+	if (!group) {
+		group = { year, count: 0, days: [] };
+		groups.push(group);
+	}
+	group.count += 1;
+
+	const date = photo.date ?? "";
+	let day = group.days.find((item) => item.date === date);
+	if (!day) {
+		day = { date, photos: [], cities: [] };
+		group.days.push(day);
+	}
+	day.photos.push(photo);
+	const city = photoCity(photo);
+	if (city && !day.cities.includes(city)) day.cities.push(city);
+}
+
+const timeline = groups.map((group) => ({
+	...group,
+	days: group.days.map((day, index) => {
+		const hasMore = day.photos.length > ROW_SIZE;
+		return {
+			...day,
+			moreId: `photo-memories-more-${group.year || "undated"}-${index}`,
+			visible: hasMore ? day.photos.slice(0, ROW_SIZE - 1) : day.photos,
+			morePhoto: hasMore ? day.photos[ROW_SIZE - 1] : undefined,
+			extra: hasMore ? day.photos.slice(ROW_SIZE) : [],
+			remaining: hasMore ? day.photos.length - ROW_SIZE : 0,
+		};
+	}),
+}));
+
+const featured = photos.slice(0, 3);
+const ambientPhoto = featured[1] ?? featured[0];
+const totalPhotos = photos.length;
+const cityCount = new Set(photos.map(photoCity).filter(Boolean)).size;
+const years = [
+	...new Set(
+		photos
+			.map((photo) => photo.date?.slice(0, 4))
+			.filter((year): year is string => Boolean(year)),
+	),
+].sort();
+const yearRange =
+	years.length === 0
+		? ""
+		: years.length === 1 || years[0] === years[years.length - 1]
+			? years[0]
+			: `${years[0]} – ${years[years.length - 1]}`;
+const yearSpan = yearRange
+	? i18n(I18nKey.albumsYearLabel).replaceAll("{year}", yearRange)
+	: "";
+const moreLabel = (count: number) =>
+	i18n(I18nKey.albumsMorePhotos).replaceAll("{count}", String(count));
+
+function yearLabel(value: string): string {
+	return value || i18n(I18nKey.albumsUndated);
+}
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription} page="albums">
+	<div class="photo-memories">
+		<header class="photo-memories__hero">
+			{ambientPhoto && (
+				<div class="photo-memories__ambient" aria-hidden="true">
+					<img
+						src={url(ambientPhoto.src)}
+						alt=""
+						loading="eager"
+						decoding="async"
+						referrerpolicy="no-referrer"
+					/>
+				</div>
+			)}
+			<span class="photo-memories__watermark" aria-hidden="true">
+				{i18n(I18nKey.albumsMemoriesLabel)}
+			</span>
+
+			<div class="photo-memories__hero-left">
+				<a class="photo-memories__back" href={url("/albums/")}>
+					<Icon icon="material-symbols:arrow-back-rounded" aria-hidden="true" />
+					<span>{i18n(I18nKey.albumsBack)}</span>
+				</a>
+				<span class="photo-memories__eyebrow">
+					{i18n(I18nKey.albumsMemoriesLabel)}
+				</span>
+				<h1 class="photo-memories__title">{pageTitle}</h1>
+				<p class="photo-memories__desc">{pageDescription}</p>
+				<div class="photo-memories__stats">
+					<span class="photo-memories__stat">
+						<Icon
+							icon="material-symbols:photo-camera-outline-rounded"
+							aria-hidden="true"
+						/>
+						<span>{totalPhotos} {i18n(I18nKey.albumsPhotos)}</span>
+					</span>
+					{ cityCount > 0 && (
+						<span class="photo-memories__stat">
+							<Icon
+								icon="material-symbols:location-on-outline-rounded"
+								aria-hidden="true"
+							/>
+							<span>{cityCount} {i18n(I18nKey.albumsCities)}</span>
+						</span>
+					)}
+					{yearSpan && (
+						<span class="photo-memories__stat">
+							<Icon
+								icon="material-symbols:calendar-today-rounded"
+								aria-hidden="true"
+							/>
+							<span>{yearSpan}</span>
+						</span>
+					)}
+				</div>
+			</div>
+
+			{featured.length > 0 && (
+				<div class="photo-memories__stack" aria-hidden="true">
+					{featured.map((photo) => (
+						<img
+							class="photo-memories__stack-card"
+							src={url(photo.src)}
+							alt=""
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						/>
+					))}
+				</div>
+			)}
+		</header>
+
+		{timeline.length > 0 ? (
+			<div class="photo-memories__stream">
+				{timeline.map((group) => (
+					<section class="photo-memories__year">
+						<div class="photo-memories__year-head">
+							<h2 class="photo-memories__year-title">
+								{yearLabel(group.year)}
+							</h2>
+							<span class="photo-memories__year-count">
+								{group.count} {i18n(I18nKey.albumsPhotos)}
+							</span>
+						</div>
+						<ol class="photo-memories__list">
+							{group.days.map((day) => (
+								<li class="photo-memories__day">
+									<span class="photo-memories__dot" aria-hidden="true"></span>
+									<div class="photo-memories__day-head">
+										<span class="photo-memories__date">
+											{day.date || i18n(I18nKey.albumsUndated)}
+										</span>
+										{day.cities.map((city) => (
+											<span class="photo-memories__badge">{city}</span>
+										))}
+										<span class="photo-memories__day-count">
+											{day.photos.length} {i18n(I18nKey.albumsPhotos)}
+										</span>
+									</div>
+									<div class="photo-memories__photos">
+										{day.visible.map((photo) => (
+											<a
+												class="photo-memories__card"
+												href={url(`/albums/${photo.slug}/`)}
+											>
+												<img
+													class="photo-memories__img"
+													src={url(photo.src)}
+													alt={photo.alt || photoTitle(photo)}
+													loading="lazy"
+													decoding="async"
+													referrerpolicy="no-referrer"
+												/>
+												<span class="photo-memories__card-shade" aria-hidden="true"></span>
+												<span class="photo-memories__card-name">{photoTitle(photo)}</span>
+											</a>
+										))}
+										{day.remaining > 0 && day.morePhoto && (
+											<>
+												<input
+													type="checkbox"
+													id={day.moreId}
+													class="photo-memories__more-input"
+													aria-label={moreLabel(day.remaining)}
+												/>
+												<label
+													for={day.moreId}
+													class="photo-memories__more-trigger"
+												>
+													<img
+														class="photo-memories__img"
+														src={url(day.morePhoto.src)}
+														alt=""
+														loading="lazy"
+														decoding="async"
+														referrerpolicy="no-referrer"
+													/>
+													<span
+														class="photo-memories__more-pill photo-memories__more-expand"
+														aria-hidden="true"
+													>
+														<span class="photo-memories__more-count">
+															+{day.remaining}
+														</span>
+														<span>{i18n(I18nKey.albumsExpand)}</span>
+													</span>
+													<span
+														class="photo-memories__more-pill photo-memories__more-collapse"
+														aria-hidden="true"
+													>
+														<span>−</span>
+														<span>{i18n(I18nKey.albumsCollapse)}</span>
+													</span>
+												</label>
+												{day.extra.length > 0 && (
+													<div class="photo-memories__photos-extra">
+												<div class="photo-memories__extra-inner">
+														{day.extra.map((photo) => (
+															<a
+																class="photo-memories__card"
+																href={url(`/albums/${photo.slug}/`)}
+															>
+																<img
+																	class="photo-memories__img"
+																	src={url(photo.src)}
+																	alt={photo.alt || photoTitle(photo)}
+																	loading="lazy"
+																	decoding="async"
+																	referrerpolicy="no-referrer"
+																/>
+																<span
+																	class="photo-memories__card-shade"
+																	aria-hidden="true"
+																></span>
+																<span class="photo-memories__card-name">
+																	{photoTitle(photo)}
+																</span>
+															</a>
+														))}
+												</div>
+													</div>
+												)}
+											</>
+										)}
+									</div>
+								</li>
+							))}
+						</ol>
+					</section>
+				))}
+			</div>
+		) : (
+			<div class="photo-memories__empty">
+				<Icon icon="material-symbols:photo-library-outline-rounded" aria-hidden="true" />
+				<span>{i18n(I18nKey.albumsNoResults)}</span>
+			</div>
+		)}
+	</div>
+</MainGridLayout>
+
+<style lang="stylus">
+.photo-memories
+	display: grid
+	gap: 1.5rem
+	padding-bottom: 2rem
+	&__hero
+		position: relative
+		display: grid
+		grid-template-columns: minmax(0, 1fr) auto
+		align-items: center
+		gap: 1.5rem
+		min-height: 13.75rem
+		padding: 1.5rem
+		overflow: hidden
+		border-radius: var(--shape-corner-l)
+		background: var(--card-bg)
+		@media (max-width: 56rem)
+			grid-template-columns: minmax(0, 1fr)
+		@media (max-width: 40rem)
+			padding: 1.25rem
+	&__ambient
+		position: absolute
+		top: 0
+		right: 0
+		bottom: 0
+		left: 36%
+		z-index: 0
+		overflow: hidden
+		pointer-events: none
+		-webkit-mask-image: unquote("linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 30%, rgb(0 0 0 / 0.85) 68%, #000 100%)")
+		mask-image: unquote("linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 30%, rgb(0 0 0 / 0.85) 68%, #000 100%)")
+		&::after
+			position: absolute
+			inset: 0
+			background: unquote("linear-gradient(to bottom, color-mix(in srgb, var(--card-bg) 15%, transparent) 0%, color-mix(in srgb, var(--card-bg) 35%, transparent) 100%)")
+			content: ""
+		img
+			position: absolute
+			inset: 0
+			display: block
+			width: 100%
+			height: 100%
+			object-fit: cover
+			object-position: center 45%
+			opacity: 0.55
+			filter: blur(14px) brightness(1.12) saturate(1.15)
+			transform: scale(1.12)
+	&__watermark
+		position: absolute
+		top: 0.4rem
+		right: 1.75rem
+		z-index: 1
+		color: var(--on-surface)
+		font-size: clamp(3.25rem, 7vw, 6.5rem)
+		font-weight: 800
+		letter-spacing: 0.08em
+		line-height: 1
+		white-space: nowrap
+		opacity: 0.07
+		pointer-events: none
+		user-select: none
+		@media (max-width: 56rem)
+			right: 1rem
+			font-size: clamp(2.75rem, 12vw, 4.5rem)
+	&__hero-left
+		position: relative
+		z-index: 3
+		display: grid
+		justify-items: start
+		gap: 0.5rem
+		max-width: 34rem
+	&__back
+		display: inline-flex
+		align-items: center
+		gap: 0.35rem
+		padding: 0.35rem 0.9rem
+		border: 1px solid var(--outline-variant)
+		border-radius: var(--shape-corner-full)
+		background: var(--card-bg)
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-large)
+		text-decoration: none
+		transition: border-color var(--m3e-duration-short) var(--m3e-easing-standard), color var(--m3e-duration-short) var(--m3e-easing-standard)
+		> :global(svg)
+			width: 1rem
+			height: 1rem
+		&:hover
+			border-color: var(--outline)
+			color: var(--on-surface)
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+	&__eyebrow
+		margin-top: 0.5rem
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-small)
+		letter-spacing: 0.18em
+		line-height: 1.2
+	&__title
+		margin: 0
+		color: var(--on-surface)
+		font: var(--m3e-type-headline-medium)
+		font-weight: 800
+		line-height: 1.15
+	&__desc
+		margin: 0
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-medium)
+		line-height: 1.6
+	&__stats
+		display: flex
+		flex-wrap: wrap
+		gap: 0.5rem
+		margin-top: 0.35rem
+	&__stat
+		display: inline-flex
+		align-items: center
+		gap: 0.35rem
+		padding: 0.3rem 0.75rem
+		border: 1px solid var(--outline-variant)
+		border-radius: var(--shape-corner-full)
+		background: unquote("color-mix(in srgb, var(--card-bg) 82%, transparent)")
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-medium)
+		white-space: nowrap
+		> :global(svg)
+			width: 1rem
+			height: 1rem
+			color: var(--primary)
+	&__stack
+		position: relative
+		z-index: 2
+		width: 22rem
+		height: 10.5rem
+		@media (max-width: 56rem)
+			display: none
+	&__stack-card
+		position: absolute
+		top: 50%
+		display: block
+		width: 8.25rem
+		aspect-ratio: 4 / 5
+		object-fit: cover
+		border: 4px solid #fff
+		border-radius: 0.75rem
+		box-shadow: 0 12px 24px rgb(0 0 0 / 0.18)
+		&:nth-child(1)
+			left: 0.5rem
+			z-index: 1
+			width: 7.5rem
+			transform: translateY(-50%) rotate(-10deg)
+		&:nth-child(2)
+			left: 50%
+			z-index: 2
+			transform: translate(-50%, -50%) rotate(2deg)
+		&:nth-child(3)
+			right: 0.5rem
+			z-index: 1
+			width: 7.5rem
+			transform: translateY(-50%) rotate(10deg)
+	&__stream
+		display: grid
+		gap: 1.75rem
+	&__year-head
+		display: flex
+		align-items: baseline
+		gap: 0.75rem
+		margin: 0 0 1rem
+		&::after
+			flex: 1
+			height: 1px
+			background: var(--outline-variant)
+			content: ""
+	&__year-title
+		margin: 0
+		color: var(--on-surface)
+		font: var(--m3e-type-headline-medium)
+		font-weight: 800
+		letter-spacing: 0.01em
+		line-height: 1.1
+	&__year-count
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-small)
+		white-space: nowrap
+	&__list
+		position: relative
+		display: grid
+		gap: 1.5rem
+		margin: 0
+		padding: 0 0 0 1.5rem
+		border-left: 2px solid var(--outline-variant)
+		list-style: none
+	&__day
+		position: relative
+		min-width: 0
+	&__dot
+		position: absolute
+		top: 0.25rem
+		left: -1.9375rem
+		width: 0.75rem
+		height: 0.75rem
+		border: 2px solid var(--background)
+		border-radius: var(--shape-corner-full)
+		background: var(--primary)
+		box-shadow: 0 0 0 3px unquote("color-mix(in srgb, var(--primary) 18%, transparent)")
+	&__day-head
+		display: flex
+		flex-wrap: wrap
+		align-items: center
+		gap: 0.5rem
+		margin-bottom: 0.75rem
+	&__date
+		color: var(--on-surface)
+		font: var(--m3e-type-title-small)
+		font-weight: 700
+	&__badge
+		padding: 0.1rem 0.625rem
+		border: 1px solid var(--outline-variant)
+		border-radius: var(--shape-corner-full)
+		background: var(--card-bg)
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-label-small)
+		line-height: 1.6
+	&__day-count
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-small)
+	&__photos
+		display: grid
+		grid-template-columns: repeat(2, minmax(0, 1fr))
+		column-gap: 0.875rem
+		@media (min-width: 40rem)
+			grid-template-columns: repeat(4, minmax(0, 1fr))
+	&__card,
+	&__more-trigger
+		position: relative
+		display: block
+		aspect-ratio: 4 / 3
+		overflow: hidden
+		border-radius: var(--shape-corner-l)
+		background: var(--surface-container-high)
+		color: #fff
+		text-decoration: none
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+	&__card
+		transition: transform var(--m3e-duration-short) var(--m3e-easing-standard)
+		&:hover
+			.photo-memories__img
+				transform: scale(1.04)
+	&__img
+		position: absolute
+		inset: 0
+		display: block
+		width: 100%
+		height: 100%
+		object-fit: cover
+		transition: transform var(--m3e-duration-medium) var(--m3e-easing-standard)
+	&__card-shade
+		position: absolute
+		inset: 0
+		background: unquote("linear-gradient(to top, rgb(0 0 0 / 0.58) 0%, rgb(0 0 0 / 0.12) 44%, transparent 68%)")
+	&__card-name
+		position: absolute
+		inset: auto auto 0.65rem 0.75rem
+		z-index: 1
+		max-width: calc(100% - 1.5rem)
+		overflow: hidden
+		color: #fff
+		font: var(--m3e-type-label-large)
+		font-weight: 600
+		text-overflow: ellipsis
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.55)
+		white-space: nowrap
+	&__more-input
+		position: absolute
+		width: 1px
+		height: 1px
+		margin: -1px
+		padding: 0
+		overflow: hidden
+		border: 0
+		clip: rect(0 0 0 0)
+		clip-path: inset(50%)
+		white-space: nowrap
+	&__more-trigger
+		cursor: pointer
+		&:hover
+			.photo-memories__img
+				transform: scale(1.04)
+			.photo-memories__more-pill
+				background: unquote("rgb(15 23 42 / 0.68)")
+	&__more-input:focus-visible + .photo-memories__more-trigger
+		outline: 2px solid var(--primary)
+		outline-offset: 2px
+	&__more-pill
+		position: absolute
+		top: 0.5rem
+		right: 0.5rem
+		z-index: 2
+		display: inline-flex
+		align-items: center
+		gap: 0.2rem
+		padding: 0.15rem 0.55rem
+		border-radius: var(--shape-corner-full)
+		background: unquote("rgb(15 23 42 / 0.55)")
+		backdrop-filter: blur(4px)
+		color: #fff
+		font: var(--m3e-type-label-small)
+		line-height: 1.5
+		white-space: nowrap
+		pointer-events: none
+		transition: opacity 0.28s var(--m3e-easing-standard), transform 0.28s var(--m3e-easing-standard), visibility 0s linear 0.28s, background-color var(--m3e-duration-short) var(--m3e-easing-standard)
+	&__more-expand
+		opacity: 1
+		visibility: visible
+		transform: none
+		transition: opacity 0.28s var(--m3e-easing-standard), transform 0.28s var(--m3e-easing-standard), visibility 0s linear 0s, background-color var(--m3e-duration-short) var(--m3e-easing-standard)
+	&__more-collapse
+		opacity: 0
+		visibility: hidden
+		transform: translateY(-2px)
+	&__more-input:checked ~ .photo-memories__more-trigger
+		.photo-memories__more-expand
+			opacity: 0
+			visibility: hidden
+			transform: translateY(-2px)
+			transition: opacity 0.28s var(--m3e-easing-standard), transform 0.28s var(--m3e-easing-standard), visibility 0s linear 0.28s, background-color var(--m3e-duration-short) var(--m3e-easing-standard)
+		.photo-memories__more-collapse
+			opacity: 1
+			visibility: visible
+			transform: none
+			transition: opacity 0.28s var(--m3e-easing-standard), transform 0.28s var(--m3e-easing-standard), visibility 0s linear 0s, background-color var(--m3e-duration-short) var(--m3e-easing-standard)
+	&__photos-extra
+		display: grid
+		grid-column: 1 / -1
+		grid-template-rows: 0fr
+		margin-top: 0
+		opacity: 0
+		visibility: hidden
+		transition: grid-template-rows var(--m3e-duration-medium) var(--m3e-easing-standard), margin-top var(--m3e-duration-medium) var(--m3e-easing-standard), opacity var(--m3e-duration-medium) var(--m3e-easing-standard), visibility 0s linear var(--m3e-duration-medium)
+	&__extra-inner
+		display: grid
+		grid-template-columns: repeat(2, minmax(0, 1fr))
+		gap: 0.875rem
+		min-height: 0
+		overflow: hidden
+		transform: translateY(-6px)
+		transition: transform var(--m3e-duration-medium) var(--m3e-easing-standard)
+		@media (min-width: 40rem)
+			grid-template-columns: repeat(4, minmax(0, 1fr))
+	&__more-input:checked ~ .photo-memories__photos-extra
+		grid-template-rows: 1fr
+		margin-top: 0.875rem
+		opacity: 1
+		visibility: visible
+		transition: grid-template-rows var(--m3e-duration-medium) var(--m3e-easing-standard), margin-top var(--m3e-duration-medium) var(--m3e-easing-standard), opacity var(--m3e-duration-medium) var(--m3e-easing-standard), visibility 0s linear 0s
+		.photo-memories__extra-inner
+			transform: none
+	&__empty
+		display: grid
+		justify-items: center
+		gap: 0.75rem
+		padding: 3rem 1rem
+		color: var(--on-surface-variant)
+		font: var(--m3e-type-body-medium)
+		> :global(svg)
+			width: 2rem
+			height: 2rem
+
+@media (prefers-reduced-motion: reduce)
+	.photo-memories__back,
+	.photo-memories__card,
+	.photo-memories__img,
+	.photo-memories__more-pill,
+	.photo-memories__more-trigger,
+	.photo-memories__photos-extra,
+	.photo-memories__extra-inner
+		transition: none
+	.photo-memories__card:hover .photo-memories__img,
+	.photo-memories__more-trigger:hover .photo-memories__img,
+	.photo-memories__extra-inner
+		transform: none
+</style>
