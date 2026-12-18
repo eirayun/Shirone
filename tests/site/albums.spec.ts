@@ -202,6 +202,49 @@ test.describe("相册聚合页", () => {
 		await expect(page).toHaveURL(/\/albums\/\d{8}-[0-9a-f]{6}\/$/);
 	});
 
+	test("手机版时间轴照片保留行列间距", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/albums/memories/", { waitUntil: "domcontentloaded" });
+		const result = await page
+			.locator(".photo-memories__photos")
+			.evaluateAll((grids) => {
+				for (const grid of grids) {
+					const tiles = [
+						...grid.querySelectorAll(
+							":scope > .photo-memories__card, :scope > .photo-memories__more-trigger",
+						),
+					].map((node) => {
+						const rect = node.getBoundingClientRect();
+						return {
+							x: rect.x,
+							y: rect.y,
+							h: rect.height,
+							right: rect.right,
+							bottom: rect.bottom,
+						};
+					});
+					if (tiles.length < 2) continue;
+					const nextRow = tiles.find((tile) => tile.y > tiles[0].y + 1);
+					if (!nextRow) continue;
+					const sameRow = tiles.filter(
+						(tile) => Math.abs(tile.y - tiles[0].y) < 1,
+					);
+					return {
+						sameRow: sameRow.length,
+						rowGap: nextRow.y - tiles[0].bottom,
+						colGap: sameRow.length > 1 ? sameRow[1].x - sameRow[0].right : null,
+					};
+				}
+				return null;
+			});
+		expect(result).not.toBeNull();
+		// 手机端每行 2 张，行列间距均为 0.875rem（约 14px）。
+		expect(result?.sameRow).toBe(2);
+		expect(result?.rowGap ?? 0).toBeGreaterThanOrEqual(12);
+		if (result?.colGap !== null)
+			expect(result?.colGap ?? 0).toBeGreaterThanOrEqual(12);
+	});
+
 	test("点击分类卡进入分类照片页并可打开单张详情", async ({ page }) => {
 		await page.goto("/albums/", { waitUntil: "domcontentloaded" });
 		const category = page.locator(".photo-hub__category").first();

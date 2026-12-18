@@ -186,32 +186,34 @@ function yearLabel(value: string): string {
 											{day.photos.length} {i18n(I18nKey.albumsPhotos)}
 										</span>
 									</div>
-									<div class="photo-memories__photos">
-										{day.visible.map((photo) => (
-											<a
-												class="photo-memories__card"
-												href={url(`/albums/${photo.slug}/`)}
-											>
-												<img
-													class="photo-memories__img"
-													src={url(photo.src)}
-													alt={photo.alt || photoTitle(photo)}
-													loading="lazy"
-													decoding="async"
-													referrerpolicy="no-referrer"
-												/>
-												<span class="photo-memories__card-shade" aria-hidden="true"></span>
-												<span class="photo-memories__card-name">{photoTitle(photo)}</span>
-											</a>
-										))}
+									<div class="photo-memories__day-media">
 										{day.remaining > 0 && day.morePhoto && (
-											<>
-												<input
-													type="checkbox"
-													id={day.moreId}
-													class="photo-memories__more-input"
-													aria-label={moreLabel(day.remaining)}
-												/>
+											<input
+												type="checkbox"
+												id={day.moreId}
+												class="photo-memories__more-input"
+												aria-label={moreLabel(day.remaining)}
+											/>
+										)}
+										<div class="photo-memories__photos">
+											{day.visible.map((photo) => (
+												<a
+													class="photo-memories__card"
+													href={url(`/albums/${photo.slug}/`)}
+												>
+													<img
+														class="photo-memories__img"
+														src={url(photo.src)}
+														alt={photo.alt || photoTitle(photo)}
+														loading="lazy"
+														decoding="async"
+														referrerpolicy="no-referrer"
+													/>
+													<span class="photo-memories__card-shade" aria-hidden="true"></span>
+													<span class="photo-memories__card-name">{photoTitle(photo)}</span>
+												</a>
+											))}
+											{day.remaining > 0 && day.morePhoto && (
 												<label
 													for={day.moreId}
 													class="photo-memories__more-trigger"
@@ -241,35 +243,35 @@ function yearLabel(value: string): string {
 														<span>{i18n(I18nKey.albumsCollapse)}</span>
 													</span>
 												</label>
-												{day.extra.length > 0 && (
-													<div class="photo-memories__photos-extra">
+											)}
+										</div>
+										{day.remaining > 0 && day.extra.length > 0 && (
+											<div class="photo-memories__photos-extra">
 												<div class="photo-memories__extra-inner">
-														{day.extra.map((photo) => (
-															<a
-																class="photo-memories__card"
-																href={url(`/albums/${photo.slug}/`)}
-															>
-																<img
-																	class="photo-memories__img"
-																	src={url(photo.src)}
-																	alt={photo.alt || photoTitle(photo)}
-																	loading="lazy"
-																	decoding="async"
-																	referrerpolicy="no-referrer"
-																/>
-																<span
-																	class="photo-memories__card-shade"
-																	aria-hidden="true"
-																></span>
-																<span class="photo-memories__card-name">
-																	{photoTitle(photo)}
-																</span>
-															</a>
-														))}
+													{day.extra.map((photo) => (
+														<a
+															class="photo-memories__card"
+															href={url(`/albums/${photo.slug}/`)}
+														>
+															<img
+																class="photo-memories__img"
+																src={url(photo.src)}
+																alt={photo.alt || photoTitle(photo)}
+																loading="lazy"
+																decoding="async"
+																referrerpolicy="no-referrer"
+															/>
+															<span
+																class="photo-memories__card-shade"
+																aria-hidden="true"
+															></span>
+															<span class="photo-memories__card-name">
+																{photoTitle(photo)}
+															</span>
+														</a>
+													))}
 												</div>
-													</div>
-												)}
-											</>
+											</div>
 										)}
 									</div>
 								</li>
@@ -513,10 +515,12 @@ function yearLabel(value: string): string {
 	&__day-count
 		color: var(--on-surface-variant)
 		font: var(--m3e-type-body-small)
+	&__day-media
+		min-width: 0
 	&__photos
 		display: grid
 		grid-template-columns: repeat(2, minmax(0, 1fr))
-		column-gap: 0.875rem
+		gap: 0.875rem
 		@media (min-width: 40rem)
 			grid-template-columns: repeat(4, minmax(0, 1fr))
 	&__card,
@@ -579,7 +583,7 @@ function yearLabel(value: string): string {
 				transform: scale(1.04)
 			.photo-memories__more-pill
 				background: unquote("rgb(15 23 42 / 0.68)")
-	&__more-input:focus-visible + .photo-memories__more-trigger
+	&__more-input:focus-visible ~ .photo-memories__photos .photo-memories__more-trigger
 		outline: 2px solid var(--primary)
 		outline-offset: 2px
 	&__more-pill
@@ -609,7 +613,7 @@ function yearLabel(value: string): string {
 		opacity: 0
 		visibility: hidden
 		transform: translateY(-2px)
-	&__more-input:checked ~ .photo-memories__more-trigger
+	&__more-input:checked ~ .photo-memories__photos .photo-memories__more-trigger
 		.photo-memories__more-expand
 			opacity: 0
 			visibility: hidden
@@ -622,7 +626,6 @@ function yearLabel(value: string): string {
 			transition: opacity 0.28s var(--m3e-easing-standard), transform 0.28s var(--m3e-easing-standard), visibility 0s linear 0s, background-color var(--m3e-duration-short) var(--m3e-easing-standard)
 	&__photos-extra
 		display: grid
-		grid-column: 1 / -1
 		grid-template-rows: 0fr
 		margin-top: 0
 		opacity: 0
