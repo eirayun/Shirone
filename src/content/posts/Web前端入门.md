@@ -3,13 +3,14 @@ title: Web 前端入门
 published: 2026-09-08
 description: "系统整理 Web 前端入门的核心知识点：HTML 标签、CSS 渲染、JavaScript 行为与主流前端框架，附可运行示例。"
 category: 教程
-tags: [Python, Web前端, HTML, CSS]
+tags: [Python, Web前端]
 series: "python-100-days"
 seriesOrder: 20
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026090801
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

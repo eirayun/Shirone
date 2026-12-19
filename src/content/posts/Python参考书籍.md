@@ -3,13 +3,14 @@ title: Python 参考书单：从入门到实战的阅读路线
 published: 2026-11-09
 description: "按入门、进阶、Web 开发、爬虫、数据分析和机器学习六个方向整理的 Python 书单，并给出不同阶段的选书与阅读建议。"
 category: 教程
-tags: [Python, 书单, 学习资源]
+tags: [Python, 书单]
 series: "python-100-days"
 seriesOrder: 51
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026110901
 ---
 
 学 Python 的路上，选书往往比读书更让人纠结：入门书太浅，进阶书太厚，同一个方向又常常有七八本看起来差不多的选择。这份书单按六个方向整理，每一类都标注了适合谁读，方便按自己的阶段和目标取用——不必从头读到尾，需要哪块补哪块。

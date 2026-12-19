@@ -3,11 +3,12 @@ title: WorkBuddy 使用技巧：从「会用」到「用得顺手」
 published: 2026-11-30
 description: "整理一套 WorkBuddy 日常使用技巧：任务描述、上下文补充、对话推进、任务管理、结果验收与能力扩展。"
 category: 教程
-tags: [WorkBuddy, AI, 效率]
+tags: [WorkBuddy, AI]
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026113001
 ---
 
 WorkBuddy 是腾讯出品的全场景 AI 工作台。和传统 AI 对话最大的区别是：它不只是给建议，而是会**自主规划步骤、操作本地文件，并交付可以直接使用的文档、表格、PPT 等成果**。

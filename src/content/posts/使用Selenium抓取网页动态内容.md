@@ -3,13 +3,14 @@ title: 使用 Selenium 抓取网页动态内容
 published: 2026-10-08
 description: "用 Selenium 驱动浏览器获取 JS 动态内容，涵盖元素定位、用户行为模拟、等待机制、API 速查与实战案例。"
 category: 教程
-tags: [Python, Selenium, 爬虫]
+tags: [Python, Selenium]
 series: "python-100-days"
 seriesOrder: 35
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026100801
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

@@ -53,7 +53,7 @@ test.describe("Site motion", () => {
 		).toHaveCount(3);
 	});
 
-	test("does not collapse animate on initial render or grouping changes", async ({
+	test("does not collapse animate on initial render or filter changes", async ({
 		page,
 	}) => {
 		await page.addInitScript(() => {
@@ -81,14 +81,9 @@ test.describe("Site motion", () => {
 			),
 		).toBe(0);
 
-		await page
-			.getByRole("group", { name: "Group archive by" })
-			.getByText("By Category", { exact: true })
-			.click();
-		await expect(page.locator(".m3-blog-archive__group-title")).toHaveText([
-			"Examples",
-			"Guides",
-		]);
+		// 分类胶囊筛选会让年份分组重组，但不应触发折叠动画（数据重组走终态）
+		await page.locator(".archive-panel__pill").nth(1).click();
+		await expect(page.locator(".m3-blog-archive__group").first()).toBeVisible();
 		expect(
 			await page.evaluate(
 				() =>
@@ -97,8 +92,9 @@ test.describe("Site motion", () => {
 			),
 		).toBe(0);
 
+		// 用户手动点击折叠则应播放动画（区别于数据重组）
 		await page
-			.locator(".m3-blog-archive__group:nth-child(2) .m3-blog-archive__header")
+			.locator(".m3-blog-archive__group:first-child .m3-blog-archive__header")
 			.click();
 		expect(
 			await page.evaluate(

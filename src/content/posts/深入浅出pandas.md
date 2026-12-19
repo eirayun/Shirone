@@ -3,13 +3,14 @@ title: 深入浅出 pandas：从 Series 到数据分析实战
 published: 2026-10-16
 description: "pandas 的 Series 与 DataFrame、数据读写与清洗、分组聚合与透视表、时间序列处理，以及基于真实数据集的分析案例。"
 category: 教程
-tags: [Python, pandas, 数据分析]
+tags: [Python, pandas]
 series: "python-100-days"
 seriesOrder: 39
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026101601
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

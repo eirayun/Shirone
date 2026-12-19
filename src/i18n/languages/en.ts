@@ -5,10 +5,7 @@ export const en: Translation = {
 	[Key.home]: "Home",
 	[Key.about]: "About",
 	[Key.archive]: "Archive",
-	[Key.archiveGroup]: "Group archive by",
-	[Key.archiveGroupYear]: "By Year",
-	[Key.archiveGroupCategory]: "By Category",
-	[Key.archiveGroupTag]: "By Tag",
+	[Key.archiveAll]: "All",
 	[Key.search]: "Search",
 	[Key.clear]: "Clear",
 
@@ -221,7 +218,6 @@ export const en: Translation = {
 	[Key.minutesCount]: "minutes",
 	[Key.postCount]: "post",
 	[Key.postsCount]: "posts",
-	[Key.categoriesCount]: "categories",
 	[Key.tagsCount]: "tags",
 	[Key.noData]: "No data",
 
@@ -375,7 +371,6 @@ export const en: Translation = {
 	[Key.menu]: "Menu",
 	[Key.mainNavigation]: "Main navigation",
 	[Key.navigationDrawer]: "Navigation drawer",
-	[Key.breadcrumb]: "Breadcrumb",
 	[Key.displaySettings]: "Display Settings",
 	[Key.searchPanel]: "Search Panel",
 	[Key.lightDarkMode]: "Light/Dark Mode",

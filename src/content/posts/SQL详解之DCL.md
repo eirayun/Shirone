@@ -3,13 +3,14 @@ title: SQL 详解之 DCL：用户与权限管理
 published: 2026-09-20
 description: "用 DCL 创建用户、授予与召回权限，理解最小权限原则和 FLUSH PRIVILEGES。"
 category: 教程
-tags: [SQL, MySQL, DCL]
+tags: [SQL, MySQL]
 series: "python-100-days"
 seriesOrder: 26
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026092001
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

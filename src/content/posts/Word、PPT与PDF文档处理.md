@@ -3,13 +3,14 @@ title: Word、PPT 与 PDF 文档处理
 published: 2026-08-25
 description: "用 python-docx 批量生成 Word、用 python-pptx 生成幻灯片，以及用 PyPDF2 和 reportlab 读取、加工与创建 PDF 文档。"
 category: 教程
-tags: [Python, Word, PowerPoint, PDF]
+tags: [Python, Word]
 series: "python-100-days"
 seriesOrder: 13
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026082501
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

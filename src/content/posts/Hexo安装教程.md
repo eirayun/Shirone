@@ -10,6 +10,7 @@ seriesOrder: 1
 
 pinned: false
 draft: false
+alias: d2026053101
 ---
 
 # Hexo 个人网站搭建教程

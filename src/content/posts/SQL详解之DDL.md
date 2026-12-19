@@ -3,13 +3,14 @@ title: SQL 详解之 DDL：建库、建表与结构变更
 published: 2026-09-14
 description: "以 school 选课系统为例讲透 DDL，涵盖建库建表、字符集与约束、存储引擎、数据类型，以及删除表和修改表。"
 category: 教程
-tags: [SQL, MySQL, DDL]
+tags: [SQL, MySQL]
 series: "python-100-days"
 seriesOrder: 23
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026091401
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

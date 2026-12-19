@@ -8,4 +8,8 @@ import shirones from "./src/integration/index.ts";
 // stay in lockstep (see `src/config/README.md`).
 export default defineConfig({
 	integrations: [shirones()],
+	// 分类索引页已并入归档页，旧路由统一跳转到 /archive/。
+	redirects: {
+		"/categories/": "/archive/",
+	},
 });

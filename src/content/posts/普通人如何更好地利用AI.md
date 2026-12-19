@@ -9,6 +9,7 @@ tags: [AI, 学习]
 gallery: false
 pinned: false
 draft: false
+alias: d2026110101
 ---
 
 随着人工智能技术的快速发展，AI 正在深刻改变编程、视频制作、内容创作乃至日常工作的方式。

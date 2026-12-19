@@ -10,6 +10,7 @@ seriesOrder: 22
 gallery: false
 pinned: false
 draft: false
+alias: d2026091201
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

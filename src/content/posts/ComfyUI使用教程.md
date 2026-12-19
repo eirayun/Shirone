@@ -4,11 +4,12 @@ published: 2026-12-02
 description: "在 MacBook Air M4 16GB 上用 ComfyUI 搭配 Krea 2 Turbo GGUF 生成动漫壁纸。"
 
 category: 教程
-tags: [ComfyUI, AI绘画, Krea2, Mac]
+tags: [ComfyUI, AI绘画]
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026120201
 ---
 
 用本地设备生成一张能当壁纸的动漫插画，难点往往不在「点一下生成」，而在模型放哪、LoRA 怎么配、提示词怎么写，以及生成之后如何放大到合适的分辨率。这篇就把整套流程走一遍：在 MacBook Air M4（16GB 统一内存）上，用 ComfyUI 和 Krea 2 Turbo 的 GGUF 量化模型，从零生成一张 2560 × 1664 的横向壁纸。

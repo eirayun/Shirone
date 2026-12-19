@@ -201,14 +201,14 @@ function yearLabel(value: string): string {
 													class="photo-memories__card"
 													href={url(`/albums/${photo.slug}/`)}
 												>
-													<img
-														class="photo-memories__img"
-														src={url(photo.src)}
-														alt={photo.alt || photoTitle(photo)}
-														loading="lazy"
-														decoding="async"
-														referrerpolicy="no-referrer"
-													/>
+														<img
+															class="photo-memories__img"
+															src={url(photo.src)}
+															alt=""
+															loading="lazy"
+															decoding="async"
+															referrerpolicy="no-referrer"
+														/>
 													<span class="photo-memories__card-shade" aria-hidden="true"></span>
 													<span class="photo-memories__card-name">{photoTitle(photo)}</span>
 												</a>

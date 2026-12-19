@@ -3,13 +3,14 @@ title: CSV 与 Excel 文件读写
 published: 2026-08-23
 description: "CSV 文件的读写、用 xlrd/xlwt 处理 xls、用 openpyxl 处理 xlsx，以及样式、公式与图表的生成。"
 category: 教程
-tags: [Python, CSV, Excel, 办公自动化]
+tags: [Python, CSV]
 series: "python-100-days"
 seriesOrder: 12
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026082301
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

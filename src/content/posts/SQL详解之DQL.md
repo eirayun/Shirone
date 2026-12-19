@@ -3,13 +3,14 @@ title: SQL 详解之 DQL：把数据查出来
 published: 2026-09-18
 description: "投影与筛选、模糊匹配与空值、去重排序分页、聚合分组、子查询与表连接，以及 MySQL 常用运算符和函数速查。"
 category: 教程
-tags: [SQL, MySQL, DQL]
+tags: [SQL, MySQL]
 series: "python-100-days"
 seriesOrder: 25
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026091801
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

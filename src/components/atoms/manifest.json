@@ -464,7 +464,7 @@
 			"tier": "B",
 			"source": "移植",
 			"landed": false,
-			"note": "归档分组改用 SegmentedButton（站内 pill 风格）"
+			"note": "显示设置面板的单选项使用 SegmentedButton（站内 pill 风格）"
 		},
 
 		{

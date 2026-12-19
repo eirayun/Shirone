@@ -3,13 +3,14 @@ title: Python 图像处理：Pillow 入门
 published: 2026-08-27
 description: "从颜色与像素的基础概念出发，掌握 Pillow 的读取、剪裁、缩放、旋转、滤镜与绘图等操作。"
 category: 教程
-tags: [Python, Pillow, 图像处理]
+tags: [Python, Pillow]
 series: "python-100-days"
 seriesOrder: 14
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026082701
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

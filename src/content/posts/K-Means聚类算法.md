@@ -3,13 +3,14 @@ title: K-Means 聚类算法
 published: 2026-10-30
 description: "理解聚类与分类的区别，掌握 K-Means 的原理、K 值选择与评估方法，并了解 DBSCAN 等基于密度的聚类算法。"
 category: 教程
-tags: [Python, 机器学习, 聚类, K-Means]
+tags: [Python, 机器学习]
 series: "python-100-days"
 seriesOrder: 46
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026103001
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

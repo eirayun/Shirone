@@ -3,13 +3,14 @@ title: k 最近邻算法
 published: 2026-10-22
 description: "从距离度量与 KNN 原理讲起，涵盖特征缩放、交叉验证、模型评估指标，并用 scikit-learn 完成分类与回归实战。"
 category: 教程
-tags: [Python, 机器学习, KNN, scikit-learn]
+tags: [Python, 机器学习]
 series: "python-100-days"
 seriesOrder: 42
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026102201
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

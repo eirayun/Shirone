@@ -5,10 +5,7 @@ export const zh_CN: Translation = {
 	[Key.home]: "主页",
 	[Key.about]: "关于",
 	[Key.archive]: "归档",
-	[Key.archiveGroup]: "归档分组",
-	[Key.archiveGroupYear]: "按年份",
-	[Key.archiveGroupCategory]: "按分类",
-	[Key.archiveGroupTag]: "按标签",
+	[Key.archiveAll]: "全部",
 	[Key.search]: "搜索",
 	[Key.clear]: "清除",
 
@@ -210,7 +207,6 @@ export const zh_CN: Translation = {
 	[Key.minutesCount]: "分钟",
 	[Key.postCount]: "篇文章",
 	[Key.postsCount]: "篇文章",
-	[Key.categoriesCount]: "个分类",
 	[Key.tagsCount]: "个标签",
 	[Key.noData]: "暂无数据",
 
@@ -361,7 +357,6 @@ export const zh_CN: Translation = {
 	[Key.menu]: "菜单",
 	[Key.mainNavigation]: "主导航",
 	[Key.navigationDrawer]: "导航抽屉",
-	[Key.breadcrumb]: "面包屑导航",
 	[Key.displaySettings]: "显示设置",
 	[Key.searchPanel]: "搜索面板",
 	[Key.lightDarkMode]: "浅色/深色模式",

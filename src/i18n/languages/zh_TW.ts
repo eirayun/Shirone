@@ -5,10 +5,7 @@ export const zh_TW: Translation = {
 	[Key.home]: "首頁",
 	[Key.about]: "關於",
 	[Key.archive]: "彙整",
-	[Key.archiveGroup]: "彙整分組",
-	[Key.archiveGroupYear]: "依年份",
-	[Key.archiveGroupCategory]: "依分類",
-	[Key.archiveGroupTag]: "依標籤",
+	[Key.archiveAll]: "全部",
 	[Key.search]: "搜尋",
 	[Key.clear]: "清除",
 
@@ -210,7 +207,6 @@ export const zh_TW: Translation = {
 	[Key.minutesCount]: "分鐘",
 	[Key.postCount]: "篇文章",
 	[Key.postsCount]: "篇文章",
-	[Key.categoriesCount]: "個分類",
 	[Key.tagsCount]: "個標籤",
 	[Key.noData]: "暫無資料",
 
@@ -361,7 +357,6 @@ export const zh_TW: Translation = {
 	[Key.menu]: "選單",
 	[Key.mainNavigation]: "主導覽",
 	[Key.navigationDrawer]: "導覽抽屜",
-	[Key.breadcrumb]: "麵包屑導覽",
 	[Key.displaySettings]: "顯示設定",
 	[Key.searchPanel]: "搜尋面板",
 	[Key.lightDarkMode]: "淺色/深色模式",

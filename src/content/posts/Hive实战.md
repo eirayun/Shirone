@@ -3,13 +3,14 @@ title: Hive 实战
 published: 2026-09-30
 description: "Hive 概述与环境搭建、HDFS 常用命令、建表与写入、常用函数、分组聚合与抽样排序，以及与 MySQL 的对比和性能优化。"
 category: 教程
-tags: [Hive, Hadoop, 数据仓库]
+tags: [Hive, Hadoop]
 series: "python-100-days"
 seriesOrder: 31
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026093001
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

@@ -3,13 +3,14 @@ title: Python 并发编程与爬虫实战
 published: 2026-10-06
 description: "从线程与 GIL、多进程与进程间通信，到协程与异步 I/O，最后用单线程、线程池和异步 I/O 三种方案实测对比爬虫性能。"
 category: 教程
-tags: [Python, 并发, 多线程, 爬虫]
+tags: [Python, 并发]
 series: "python-100-days"
 seriesOrder: 34
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026100601
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

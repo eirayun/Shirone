@@ -5,10 +5,7 @@ export const ko: Translation = {
 	[Key.home]: "홈",
 	[Key.about]: "소개",
 	[Key.archive]: "아카이브",
-	[Key.archiveGroup]: "아카이브 그룹 기준",
-	[Key.archiveGroupYear]: "연도별",
-	[Key.archiveGroupCategory]: "분류별",
-	[Key.archiveGroupTag]: "태그별",
+	[Key.archiveAll]: "전체",
 	[Key.search]: "검색",
 	[Key.clear]: "지우기",
 
@@ -218,7 +215,6 @@ export const ko: Translation = {
 	[Key.minutesCount]: "분",
 	[Key.postCount]: "게시물",
 	[Key.postsCount]: "게시물",
-	[Key.categoriesCount]: "개의 카테고리",
 	[Key.tagsCount]: "개의 태그",
 	[Key.noData]: "데이터 없음",
 
@@ -373,7 +369,6 @@ export const ko: Translation = {
 	[Key.menu]: "메뉴",
 	[Key.mainNavigation]: "기본 탐색",
 	[Key.navigationDrawer]: "탐색 서랍",
-	[Key.breadcrumb]: "이동 경로",
 	[Key.displaySettings]: "화면 설정",
 	[Key.searchPanel]: "검색 패널",
 	[Key.lightDarkMode]: "라이트/다크 모드",

@@ -3,13 +3,14 @@ title: 用 Python 获取网络资源与解析 HTML 页面
 published: 2026-10-04
 description: "用 requests 获取文本与二进制资源、用正则表达式提取豆瓣电影 Top250 数据，再用 XPath 与 CSS 选择器从 HTML 页面中解析出结构化信息。"
 category: 教程
-tags: [Python, HTTP, HTML, 爬虫]
+tags: [Python, HTTP]
 series: "python-100-days"
 seriesOrder: 33
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026100401
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

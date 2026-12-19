@@ -3,13 +3,14 @@ title: 玩转 Linux 操作系统
 published: 2026-09-10
 description: "从操作系统发展史讲到 Shell 编程，把 Linux 常用命令、系统管理、网络与进程诊断知识整理成一篇可随时翻阅的长文速查手册。"
 category: 教程
-tags: [Linux, 操作系统, Shell]
+tags: [Linux, 操作系统]
 series: "python-100-days"
 seriesOrder: 21
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026091001
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

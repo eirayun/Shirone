@@ -5,10 +5,7 @@ export const th: Translation = {
 	[Key.home]: "หน้าแรก",
 	[Key.about]: "เกี่ยวกับ",
 	[Key.archive]: "คลัง",
-	[Key.archiveGroup]: "จัดกลุ่มคลัง",
-	[Key.archiveGroupYear]: "ตามปี",
-	[Key.archiveGroupCategory]: "ตามหมวดหมู่",
-	[Key.archiveGroupTag]: "ตามแท็ก",
+	[Key.archiveAll]: "ทั้งหมด",
 	[Key.search]: "ค้นหา",
 	[Key.clear]: "ล้าง",
 
@@ -211,7 +208,6 @@ export const th: Translation = {
 	[Key.minutesCount]: "นาที",
 	[Key.postCount]: "โพสต์",
 	[Key.postsCount]: "โพสต์",
-	[Key.categoriesCount]: "หมวดหมู่",
 	[Key.tagsCount]: "แท็ก",
 	[Key.noData]: "ไม่มีข้อมูล",
 
@@ -362,7 +358,6 @@ export const th: Translation = {
 	[Key.menu]: "เมนู",
 	[Key.mainNavigation]: "การนำทางหลัก",
 	[Key.navigationDrawer]: "แผงนำทาง",
-	[Key.breadcrumb]: "เส้นทางนำทาง",
 	[Key.displaySettings]: "การตั้งค่าการแสดงผล",
 	[Key.searchPanel]: "แผงค้นหา",
 	[Key.lightDarkMode]: "โหมดสว่าง/มืด",

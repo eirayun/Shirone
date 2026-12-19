@@ -3,13 +3,14 @@ title: 初识 Python：从语言概览到第一个程序
 published: 2026-08-01
 description: "Python 的来历与优缺点、三大平台的环境安装、第一个程序的编写与运行，以及常用开发工具选型。"
 category: 教程
-tags: [Python, 入门, 环境配置]
+tags: [Python, 入门]
 series: "python-100-days"
 seriesOrder: 1
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026080101
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

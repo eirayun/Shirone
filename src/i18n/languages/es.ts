@@ -5,10 +5,7 @@ export const es: Translation = {
 	[Key.home]: "Inicio",
 	[Key.about]: "Sobre mí",
 	[Key.archive]: "Archivo",
-	[Key.archiveGroup]: "Agrupar archivo por",
-	[Key.archiveGroupYear]: "Por año",
-	[Key.archiveGroupCategory]: "Por categoría",
-	[Key.archiveGroupTag]: "Por etiqueta",
+	[Key.archiveAll]: "Todos",
 	[Key.search]: "Buscar",
 	[Key.clear]: "Borrar",
 
@@ -222,7 +219,6 @@ export const es: Translation = {
 	[Key.minutesCount]: "minutos",
 	[Key.postCount]: "publicación",
 	[Key.postsCount]: "publicaciones",
-	[Key.categoriesCount]: "categorías",
 	[Key.tagsCount]: "etiquetas",
 	[Key.noData]: "Sin datos",
 
@@ -377,7 +373,6 @@ export const es: Translation = {
 	[Key.menu]: "Menú",
 	[Key.mainNavigation]: "Navegación principal",
 	[Key.navigationDrawer]: "Panel de navegación",
-	[Key.breadcrumb]: "Ruta de navegación",
 	[Key.displaySettings]: "Ajustes de pantalla",
 	[Key.searchPanel]: "Panel de búsqueda",
 	[Key.lightDarkMode]: "Modo claro/oscuro",

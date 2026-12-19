@@ -7,9 +7,10 @@ import { getSortedPostsList } from "../utils/content-utils";
 
 const sortedPostsList = await getSortedPostsList();
 const archiveSummary = `${sortedPostsList.length} ${i18n(I18nKey.postsCount)}`;
+// SSR 直出当前分类筛选：首屏胶囊高亮与文章列表就和 URL 参数一致。
+const initialCategory = Astro.url.searchParams.get("category") || "";
 ---
 
 <MainGridLayout title={i18n(I18nKey.archive)} description={archiveSummary} page="archive">
-    <ArchivePanel sortedPosts={sortedPostsList} client:visible></ArchivePanel>
+    <ArchivePanel sortedPosts={sortedPostsList} initialCategory={initialCategory} client:visible></ArchivePanel>
 </MainGridLayout>
-

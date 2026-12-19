@@ -3,13 +3,14 @@ title: NumPy 应用：从数组基础到数据处理实战
 published: 2026-10-14
 description: "NumPy 数组对象 ndarray 的创建与操作、数组运算与广播、索引与切片、统计与线性代数，以及用 NumPy 处理实际数据。"
 category: 教程
-tags: [Python, NumPy, 数据分析]
+tags: [Python, NumPy]
 series: "python-100-days"
 seriesOrder: 38
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026101401
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 

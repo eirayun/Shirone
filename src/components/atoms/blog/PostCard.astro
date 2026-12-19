@@ -128,7 +128,7 @@ const titleLabel =
 			</div>
 		)}
 	</div>
-	{hasCover ? (
+	{hasCover && (
 		<a class="m3-blog-postcard__cover" href={href} aria-label={title}>
 			<span class="m3-blog-postcard__cover-loading" aria-hidden="true"></span>
 			<picture>
@@ -150,10 +150,6 @@ const titleLabel =
 			<span class="m3-blog-postcard__cover-arrow" aria-hidden="true">
 				<Icon icon="material-symbols:chevron-right-rounded" />
 			</span>
-		</a>
-	) : (
-		<a class="m3-blog-postcard__enter" href={href} aria-label={title}>
-			<Icon icon="material-symbols:chevron-right-rounded" />
 		</a>
 	)}
 </article>
@@ -348,41 +344,12 @@ const titleLabel =
 			opacity: 1
 			transform: scale(1)
 
-	&__enter
-		position: absolute
-		top: 0.75rem
-		right: 0.75rem
-		bottom: 0.75rem
-		display: flex
-		align-items: center
-		justify-content: center
-		width: 3.25rem
-		border-radius: var(--shape-corner-m)
-		background: var(--enter-btn-bg)
-		color: var(--primary)
-		text-decoration: none
-		transition: background-color var(--m3e-duration-short) var(--m3e-easing-standard)
-		&:focus-visible
-			outline: 2px solid var(--primary)
-			outline-offset: 2px
-		> :global(svg)
-			width: 2.25rem
-			height: 2.25rem
-		.m3-blog-postcard:hover &
-			background: var(--enter-btn-bg-hover)
-			color: var(--primary)
-		@media (max-width: bp-md - 1px)
-			display: none
-
 	/* 桌面端（≥md）正文变纵向：给右侧让位（断点用 stylus 编译期常量 bp-md，
 	   不能写 @media (--m3e-bp-md)：CSS 变量无法作 media 条件，该写法整块失效） */
 	@media (min-width: bp-md)
 		flex-direction: column
 		&--cover &__body
 			padding-right: calc(28% + 1.5rem)
-		/* 无封面时给右侧进入按钮（3.25rem + 0.75rem 边距）预留空间，描述提前换行 */
-		&:not(.m3-blog-postcard--cover) &__body
-			padding-right: 4.75rem
 
 	/* === 移动端：封面置顶布局优化（桌面端保持不动） === */
 	@media (max-width: bp-md - 1px)
@@ -440,14 +407,6 @@ const titleLabel =
 		/* 显式加入卡片根类，提高优先级并覆写 list 的封面让位内边距。 */
 		:global({shell-selector} .m3e-post-list--grid .m3-blog-postcard) &__body
 			padding: var(--m3e-space-5)
-
-		/* 无封面卡继续为右上 enter 区块让位。 */
-		:global({shell-selector} .m3e-post-list--grid .m3-blog-postcard:not(.m3-blog-postcard--cover)) &__body
-			padding-right: 4.75rem
-
-		/* 右侧 enter 大箭头区块已在，隐藏冗余的标题内联箭头。 */
-		:global({shell-selector} .m3e-post-list--grid) &__arrow
-			display: none
 
 		/* grid 密度缩放：元信息徽标 32 → 24px、图标 20 → 16px。 */
 		:global({shell-selector} .m3e-post-list--grid) & :global(.m3-meta-icon)

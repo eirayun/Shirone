@@ -1,6 +1,8 @@
 <script lang="ts">
 import Chips from "@components/atoms/action/Chips.svelte";
+import Card from "@components/atoms/display/Card.svelte";
 import TextField from "@components/atoms/input/TextField.svelte";
+import PageHeader from "@components/molecules/PageHeader.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
@@ -259,7 +261,7 @@ onMount(() => {
 	<a
 		class="photo-hub__slide"
 		href={current ? url(`/albums/${current.slug}/`) : undefined}
-		aria-label={current ? photoTitle(current) : undefined}
+		aria-labelledby={current ? `photo-slide-title-${slotIndex} photo-slide-meta-${slotIndex}` : undefined}
 	>
 		<span class="photo-hub__slide-media">
 			{#each LAYERS as layer}
@@ -272,7 +274,7 @@ onMount(() => {
 							class:is-kb-a={layer === 0}
 							class:is-kb-b={layer === 1}
 							src={url(image.src)}
-							alt={image.alt || photoTitle(image)}
+							alt=""
 							loading={layer === 0 && slotIndex === 0 ? "eager" : "lazy"}
 							decoding="async"
 							referrerpolicy="no-referrer"
@@ -283,8 +285,8 @@ onMount(() => {
 		</span>
 		{#if current}
 			<span class="photo-hub__slide-info">
-				<span class="photo-hub__slide-title">{photoTitle(current)}</span>
-				<span class="photo-hub__slide-meta">
+				<span class="photo-hub__slide-title" id={`photo-slide-title-${slotIndex}`}>{photoTitle(current)}</span>
+				<span class="photo-hub__slide-meta" id={`photo-slide-meta-${slotIndex}`}>
 					{current.date ?? i18n(I18nKey.albumsUndated)}{current.location
 						? ` · ${current.location}`
 						: ""}
@@ -294,17 +296,13 @@ onMount(() => {
 	</a>
 {/snippet}
 
-<div class="photo-hub">
-	<header class="photo-hub__hero">
-		<div class="photo-hub__title-row">
-			<span class="photo-hub__hero-icon" aria-hidden="true">
-				<Icon icon="material-symbols:photo-library-outline-rounded" />
-			</span>
-			<h1 class="photo-hub__title">{title}</h1>
-		</div>
-		{#if subtitle}
-			<p class="photo-hub__subtitle">{subtitle}</p>
-		{/if}
+<Card color="var(--card-bg)" radius="l" class="photo-hub px-8 py-6">
+	<PageHeader
+		icon="material-symbols:photo-library-outline-rounded"
+		{title}
+		subtitle={subtitle}
+	/>
+	<div class="photo-hub__tools">
 		<div class="photo-hub__search">
 			<TextField
 				type="search"
@@ -329,7 +327,7 @@ onMount(() => {
 			</div>
 		{/if}
 		<p class="photo-hub__summary" aria-live="polite">{overview}</p>
-	</header>
+	</div>
 
 	{#if isFiltering}
 		<section class="photo-hub__results" aria-labelledby="photo-hub-results-title">
@@ -344,19 +342,19 @@ onMount(() => {
 			{#if filteredPhotos.length > 0}
 				<div class="photo-hub__results-grid">
 					{#each filteredPhotos as photo (photo.slug)}
-						<a class="photo-hub__result" href={url(`/albums/${photo.slug}/`)}>
-							<img
-								class="photo-hub__result-img"
-								src={url(photo.src)}
-								alt={photo.alt || photoTitle(photo)}
-								loading="lazy"
-								decoding="async"
-								referrerpolicy="no-referrer"
-							/>
-							<span class="photo-hub__result-shade" aria-hidden="true"></span>
-							<span class="photo-hub__result-info">
-								<span class="photo-hub__result-name">{photoTitle(photo)}</span>
-								<span class="photo-hub__result-meta">
+					<a class="photo-hub__result" href={url(`/albums/${photo.slug}/`)} aria-labelledby={`photo-result-name-${photo.slug} photo-result-meta-${photo.slug}`}>
+						<img
+							class="photo-hub__result-img"
+							src={url(photo.src)}
+							alt=""
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						/>
+						<span class="photo-hub__result-shade" aria-hidden="true"></span>
+						<span class="photo-hub__result-info">
+							<span class="photo-hub__result-name" id={`photo-result-name-${photo.slug}`}>{photoTitle(photo)}</span>
+							<span class="photo-hub__result-meta" id={`photo-result-meta-${photo.slug}`}>
 									{photo.date ?? i18n(I18nKey.albumsUndated)}{photo.location
 										? ` · ${photo.location}`
 										: ""}
@@ -447,44 +445,30 @@ onMount(() => {
 		{/if}
 
 	{/if}
-</div>
+</Card>
 
 <style lang="stylus">
-.photo-hub
-	display: grid
-	gap: 1.5rem
-	padding: 2rem 1.5rem
-	border-radius: var(--shape-corner-l)
-	background: var(--card-bg)
+/* 根类是传给 Card 子组件的 class，Card 根节点不带本组件作用域 class，
+   手机端 padding 需用 :global 命中。主区块间距用各段 margin-top 控制，
+   不用 grid gap（否则 PageHeader 与 tools 之间会被额外撑开 24px） */
+:global(.photo-hub.photo-hub)
 	@media (max-width: 40rem)
-		padding: 1.25rem
-	&__hero
-		display: grid
-		gap: 0
+		padding: 1rem 0.75rem
+
+.photo-hub
+	/* 工具区：与其他页面 .tools 同构（flex column + gap + 底部分隔线） */
+	&__tools
+		display: flex
+		flex-direction: column
+		gap: 0.875rem
 		padding-bottom: 1.5rem
 		border-bottom: 1px solid var(--outline-variant)
-	&__title-row
-		display: flex
-		align-items: center
-		gap: 0.75rem
-	&__hero-icon
-		display: inline-flex
-		flex-shrink: 0
-		color: var(--primary)
-		> :global(svg)
-			width: 2rem
-			height: 2rem
-	&__title
-		margin: 0
-		color: var(--on-surface)
-		font: var(--m3e-type-headline-medium)
-		font-weight: 700
-		line-height: 1.2
-	&__subtitle
-		margin: 0.375rem 0 0
-		color: var(--on-surface-variant)
-		font: var(--m3e-type-body-medium)
-		line-height: 1.5
+	/* 主区块之间的节奏：替代原 grid gap，且不影响页头到工具区的间距 */
+	&__results,
+	&__carousel,
+	&__memories,
+	&__section
+		margin-top: 1.5rem
 	&__carousel
 		position: relative
 		display: grid
@@ -674,13 +658,12 @@ onMount(() => {
 	&__search
 		width: 100%
 		max-width: var(--page-search-max-width, 32rem)
-		margin-top: 0.875rem
 		:global(.m3-text-field)
 			width: 100%
 	&__chips
-		margin-top: 0.75rem
+		width: 100%
 	&__summary
-		margin: 0.75rem 0 0
+		margin: 0
 		color: var(--on-surface-variant)
 		font: var(--m3e-type-body-small)
 	&__results

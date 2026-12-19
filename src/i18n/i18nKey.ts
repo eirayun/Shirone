@@ -5,11 +5,8 @@ enum I18nKey {
 	notFoundDescription = "notFoundDescription",
 	about = "about",
 	archive = "archive",
-	/** 归档分组切换（Tabs）：tablist 无障碍名称 */
-	archiveGroup = "archiveGroup",
-	archiveGroupYear = "archiveGroupYear",
-	archiveGroupCategory = "archiveGroupCategory",
-	archiveGroupTag = "archiveGroupTag",
+	/** 归档分类胶囊：「全部」 */
+	archiveAll = "archiveAll",
 	search = "search",
 	clear = "clear",
 
@@ -208,7 +205,6 @@ enum I18nKey {
 	minutesCount = "minutesCount",
 	postCount = "postCount",
 	postsCount = "postsCount",
-	categoriesCount = "categoriesCount",
 	tagsCount = "tagsCount",
 	noData = "noData",
 
@@ -362,7 +358,6 @@ enum I18nKey {
 	menu = "menu",
 	mainNavigation = "mainNavigation",
 	navigationDrawer = "navigationDrawer",
-	breadcrumb = "breadcrumb",
 	displaySettings = "displaySettings",
 	searchPanel = "searchPanel",
 	lightDarkMode = "lightDarkMode",

@@ -24,7 +24,7 @@ const CLASSIC_SCROLLBAR_LAUNCH = {
 test.use(CLASSIC_SCROLLBAR_LAUNCH);
 
 const LONG_PAGE = "/archive/";
-const SHORT_PAGE = "/categories/";
+const SHORT_PAGE = "/about/";
 
 type GridGeometry = { width: number; left: number };
 type GeometrySample = GridGeometry & { tag: string };

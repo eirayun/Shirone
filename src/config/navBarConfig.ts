@@ -104,12 +104,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:photo-library-outline-rounded",
 		pageKey: "albums",
 	},
-	Categories: {
-		name: i18n(I18nKey.categories),
-		url: "/categories/",
-		icon: "material-symbols:folder-outline-rounded",
-		pageKey: "categories",
-	},
 	Tags: {
 		name: i18n(I18nKey.tags),
 		url: "/tags/",
@@ -155,10 +149,6 @@ const defaultNavBarConfig: NavBarConfig = {
 				LinkPresets.Skills,
 				LinkPresets.Games,
 				LinkPresets.Anime,
-				// 分类/标签入口不进导航菜单（避免菜单项过多），预设已登记指向独立页面，
-				// 需要时取消注释即可
-				// LinkPresets.Categories,
-				// LinkPresets.Tags,
 				LinkPresets.About,
 				LinkPresets.Timeline,
 				// LinkPresets.GitHub,

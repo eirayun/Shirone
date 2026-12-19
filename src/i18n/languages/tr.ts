@@ -5,10 +5,7 @@ export const tr: Translation = {
 	[Key.home]: "Anasayfa",
 	[Key.about]: "Hakkında",
 	[Key.archive]: "Arşiv",
-	[Key.archiveGroup]: "Arşivi grupla",
-	[Key.archiveGroupYear]: "Yıla göre",
-	[Key.archiveGroupCategory]: "Kategoriye göre",
-	[Key.archiveGroupTag]: "Etikete göre",
+	[Key.archiveAll]: "Tümü",
 	[Key.search]: "Ara",
 	[Key.clear]: "Temizle",
 
@@ -222,7 +219,6 @@ export const tr: Translation = {
 	[Key.minutesCount]: "dakika",
 	[Key.postCount]: "gönderi",
 	[Key.postsCount]: "gönderiler",
-	[Key.categoriesCount]: "kategori",
 	[Key.tagsCount]: "etiket",
 	[Key.noData]: "Veri yok",
 
@@ -378,7 +374,6 @@ export const tr: Translation = {
 	[Key.menu]: "Menü",
 	[Key.mainNavigation]: "Ana gezinme",
 	[Key.navigationDrawer]: "Gezinme çekmecesi",
-	[Key.breadcrumb]: "Gezinme yolu",
 	[Key.displaySettings]: "Görünüm ayarları",
 	[Key.searchPanel]: "Arama paneli",
 	[Key.lightDarkMode]: "Açık/koyu mod",

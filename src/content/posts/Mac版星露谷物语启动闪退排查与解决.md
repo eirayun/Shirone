@@ -4,11 +4,12 @@ published: 2026-12-16
 description: "从终端捕获真实崩溃日志，定位 ~/.config 目录权限被 root 占用的问题，逐步修复 Mac 版 Steam《星露谷物语》点击开始游戏后闪退的故障。"
 
 category: 日常
-tags: [Mac, Steam, 星露谷物语, 故障排查]
+tags: [Mac, Steam]
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026121601
 ---
 
 在 Mac 版 Steam 里点下《星露谷物语》的「开始游戏」，Dock 上的图标跳一下就没影了，Steam 按钮又变回绿色，没有任何弹窗，系统「隐私与安全性」里也查不到拦截记录——这种「静默闪退」最容易让人无从下手。

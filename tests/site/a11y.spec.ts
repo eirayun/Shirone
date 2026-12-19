@@ -32,7 +32,6 @@ const pages = [
 	{ name: "文章页", path: "/posts/guide/" },
 	{ name: "MDX文章页", path: "/posts/mdx-showcase/" },
 	{ name: "系列文章页", path: "/posts/markdown-extended/" },
-	{ name: "分类索引", path: "/categories/" },
 	{ name: "标签索引", path: "/tags/" },
 	{ name: "系列索引", path: "/series/" },
 	{ name: "系列详情", path: "/series/markdown-syntax-guide/" },

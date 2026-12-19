@@ -5,10 +5,7 @@ export const ja: Translation = {
 	[Key.home]: "Home",
 	[Key.about]: "About",
 	[Key.archive]: "Archive",
-	[Key.archiveGroup]: "アーカイブのグループ化",
-	[Key.archiveGroupYear]: "年別",
-	[Key.archiveGroupCategory]: "カテゴリ別",
-	[Key.archiveGroupTag]: "タグ別",
+	[Key.archiveAll]: "すべて",
 	[Key.search]: "検索",
 	[Key.clear]: "クリア",
 
@@ -220,7 +217,6 @@ export const ja: Translation = {
 	[Key.minutesCount]: "分",
 	[Key.postCount]: "件の投稿",
 	[Key.postsCount]: "件の投稿",
-	[Key.categoriesCount]: "つのカテゴリ",
 	[Key.tagsCount]: "つのタグ",
 	[Key.noData]: "データがありません",
 
@@ -375,7 +371,6 @@ export const ja: Translation = {
 	[Key.menu]: "メニュー",
 	[Key.mainNavigation]: "メインナビゲーション",
 	[Key.navigationDrawer]: "ナビゲーションドロワー",
-	[Key.breadcrumb]: "パンくずリスト",
 	[Key.displaySettings]: "表示設定",
 	[Key.searchPanel]: "検索パネル",
 	[Key.lightDarkMode]: "ライト/ダークモード",

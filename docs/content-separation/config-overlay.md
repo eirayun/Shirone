@@ -191,7 +191,6 @@ customSections:
 | `Games` | `/games/` | 游戏展示与游玩清单 |
 | `Timeline` | `/timeline/` | 个人经历与大事件时间轴 |
 | `Albums` | `/albums/` | 摄影相册与图库 |
-| `Categories` | `/categories/` | 文章分类聚合独立页 |
 | `Tags` | `/tags/` | 标签聚合独立页 |
 | `Series` | `/series/` | 系列连载聚合独立页 |
 | `About` | `/about/` | 关于博主与站点 |
@@ -205,7 +204,7 @@ customSections:
 
 - 判定对象是**站内路由**（去尾斜杠、忽略查询串与哈希），因此 `preset: Moments`、`url: /moments/`、`url: /moments?sort=recent` 三种写法一视同仁；
 - 裁剪对 `children` 递归生效；只作下拉容器（自身无 `url`）的分组若子项被全部裁掉，该分组也会一并隐藏，不会留下点不开的空下拉；
-- 站外链接（`https://...`）、锚点（`#top`）与始终存在的页面（`/`、`/archive/`、`/categories/`、`/tags/`）不受影响。
+- 站外链接（`https://...`）、锚点（`#top`）与始终存在的页面（`/`、`/archive/`、`/tags/`）不受影响；`/categories/` 已并入 `/archive/`。
 
 也就是说：`config/moments.yaml` 里写 `enable: false` 之后，`config/nav-bar.yaml` 中所有指向 `/moments/` 的条目都无需删除即可自动隐身；重新开启时会照常出现（对应路由表见 `src/config/navBarConfig.ts`，实现见 `pruneUnavailableNavLinks()`）。
 

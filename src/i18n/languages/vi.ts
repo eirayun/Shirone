@@ -5,10 +5,7 @@ export const vi: Translation = {
 	[Key.home]: "Trang chủ",
 	[Key.about]: "Giới thiệu",
 	[Key.archive]: "Kho bài",
-	[Key.archiveGroup]: "Nhóm kho bài",
-	[Key.archiveGroupYear]: "Theo năm",
-	[Key.archiveGroupCategory]: "Theo danh mục",
-	[Key.archiveGroupTag]: "Theo thẻ",
+	[Key.archiveAll]: "Tất cả",
 	[Key.search]: "Tìm kiếm",
 	[Key.clear]: "Xóa",
 
@@ -222,7 +219,6 @@ export const vi: Translation = {
 	[Key.minutesCount]: "phút đọc",
 	[Key.postCount]: "bài viết",
 	[Key.postsCount]: "bài viết",
-	[Key.categoriesCount]: "danh mục",
 	[Key.tagsCount]: "thẻ",
 	[Key.noData]: "Không có dữ liệu",
 
@@ -377,7 +373,6 @@ export const vi: Translation = {
 	[Key.menu]: "Menu",
 	[Key.mainNavigation]: "Điều hướng chính",
 	[Key.navigationDrawer]: "Ngăn điều hướng",
-	[Key.breadcrumb]: "Đường dẫn điều hướng",
 	[Key.displaySettings]: "Cài đặt hiển thị",
 	[Key.searchPanel]: "Bảng tìm kiếm",
 	[Key.lightDarkMode]: "Chế độ sáng/tối",

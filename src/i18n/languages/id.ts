@@ -5,10 +5,7 @@ export const id: Translation = {
 	[Key.home]: "Beranda",
 	[Key.about]: "Tentang",
 	[Key.archive]: "Arsip",
-	[Key.archiveGroup]: "Kelompokkan arsip",
-	[Key.archiveGroupYear]: "Berdasarkan tahun",
-	[Key.archiveGroupCategory]: "Berdasarkan kategori",
-	[Key.archiveGroupTag]: "Berdasarkan tag",
+	[Key.archiveAll]: "Semua",
 	[Key.search]: "Cari",
 	[Key.clear]: "Hapus",
 
@@ -224,7 +221,6 @@ export const id: Translation = {
 	[Key.minutesCount]: "menit",
 	[Key.postCount]: "postingan",
 	[Key.postsCount]: "postingan",
-	[Key.categoriesCount]: "kategori",
 	[Key.tagsCount]: "tag",
 	[Key.noData]: "Tidak ada data",
 
@@ -380,7 +376,6 @@ export const id: Translation = {
 	[Key.menu]: "Menu",
 	[Key.mainNavigation]: "Navigasi utama",
 	[Key.navigationDrawer]: "Laci navigasi",
-	[Key.breadcrumb]: "Remah navigasi",
 	[Key.displaySettings]: "Pengaturan tampilan",
 	[Key.searchPanel]: "Panel pencarian",
 	[Key.lightDarkMode]: "Mode terang/gelap",

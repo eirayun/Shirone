@@ -10,6 +10,7 @@ seriesOrder: 5
 
 pinned: false
 draft: false
+alias: d2026101801
 ---
 
 Mermaid 是一种用文本描述图表的工具，写流程图、时序图、甘特图都不用拖拽画布，直接在 Markdown 里写代码块就行。Butterfly 主题支持通过插件渲染 Mermaid，配置起来也很简单。

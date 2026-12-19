@@ -3,13 +3,14 @@ title: SQL 详解之 DML：插入、删除与更新数据
 published: 2026-09-16
 description: "DML 的 insert、delete、update 三种操作，以及 school 数据库五张表的完整插入脚本。"
 category: 教程
-tags: [SQL, MySQL, DML]
+tags: [SQL, MySQL]
 series: "python-100-days"
 seriesOrder: 24
 
 gallery: false
 pinned: false
 draft: false
+alias: d2026091601
 ---
 ::github{repo="jackfrued/Python-100-Days"}
 
