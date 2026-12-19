@@ -32,7 +32,7 @@ export type SidebarPage =
 	| "archive" // 归档
 	| "friends" // 友链
 	| "moments" // 动态
-	| "anime" // 番剧收藏
+	| "books" // 读书
 	| "compass" // 站点罗盘
 	| "skills" // 技能
 	| "projects" // 项目

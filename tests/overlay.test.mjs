@@ -53,13 +53,13 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			packageComponent,
 			'<div class="package-field"></div>\n<style lang="stylus">\n.package-field\n  color: blue\n</style>\n',
 		);
-		const packageAnimeCard = join(
+		const packageBookCard = join(
 			packageSrc,
 			"components",
 			"molecules",
-			"AnimeCard.astro",
+			"BookCard.astro",
 		);
-		write(packageAnimeCard, "<article>package card</article>\n");
+		write(packageBookCard, "<article>package card</article>\n");
 
 		const userConfig = join(projectRoot, "shirones", "config", "siteConfig.ts");
 		write(userConfig, 'export const siteConfig = { lang: "zh_CN" };\n');
@@ -81,7 +81,7 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			projectRoot,
 			"src",
 			"overrides",
-			"AnimeCard.astro",
+			"BookCard.astro",
 		);
 		write(explicitUserComponent, "<article>user card</article>\n");
 		const importer = join(
@@ -106,12 +106,12 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 		const explicitComponentOverlay = shironesOverlay({
 			paths,
 			components: {
-				"molecules/AnimeCard": "src/overrides/AnimeCard.astro",
+				"molecules/BookCard": "src/overrides/BookCard.astro",
 			},
 			registryRef,
 		});
 		const resolvedExplicitComponent =
-			await explicitComponentOverlay.resolveId.call({}, packageAnimeCard);
+			await explicitComponentOverlay.resolveId.call({}, packageBookCard);
 		assert.equal(
 			normalisePath(resolvedExplicitComponent ?? ""),
 			normalisePath(explicitUserComponent),

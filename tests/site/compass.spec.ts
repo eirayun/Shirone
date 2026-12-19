@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /**
  * 站点罗盘页功能锁定（pages/compass.astro -> organisms/CompassSection -> molecules/CompassTile，client:only）。
- * 筛选与站内 friends/moments/anime 同一交互语言：
+ * 筛选与站内 friends/moments/books 同一交互语言：
  * 分组 filter chips 单选（再点取消恢复全部）切换时走站内同款 LoadingIndicator 三段过渡
  * （loading → 淡出 → stagger 揭幕）；搜索即时过滤（每键收放，不闪加载器，与 MomentSection 分工一致），
  * 状态同步 URL（?group= / ?q=），刷新/分享/回退保留。
@@ -173,7 +173,7 @@ test.describe("站点罗盘页", () => {
 		);
 	});
 
-	test("侧栏 widget 在罗盘页照常渲染（pages 过滤对齐 friends/moments/anime）", async ({
+	test("侧栏 widget 在罗盘页照常渲染（pages 过滤对齐 friends/moments/books）", async ({
 		page,
 	}) => {
 		await expect(

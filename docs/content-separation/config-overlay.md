@@ -44,7 +44,7 @@ themeColor:
 | `sidebar.yaml` | `sidebarConfig` 侧边栏组件与布局 | `timeline.yaml` | `timelineConfig` 时间轴 |
 | `nav-bar.yaml` | `navBarConfig` 顶部导航栏 | `devices.yaml` | `devicesConfig` 我的设备 |
 | `post-list.yaml` | `postListConfig` 文章列表样式 | `music.yaml` | `musicConfig` 音乐播放器 |
-| `article.yaml` | `articleConfig` 文章正文与阅读设置 | `anime.yaml` | `animeConfig` 番剧追番 |
+| `article.yaml` | `articleConfig` 文章正文与阅读设置 | `books.yaml` | `booksConfig` 书单 |
 | `comment.yaml` | `commentConfig` 评论系统 | `font.yaml` | `fontConfig` 字体与字号 |
 | `announcement.yaml` | `announcementConfig` 全站公告 | `license.yaml` | `licenseConfig` 版权协议 |
 | `fab.yaml` | `fabConfig` 浮动操作按钮 | `image-bloom.yaml` | `imageBloomConfig` 图片光晕特效 |
@@ -183,7 +183,7 @@ customSections:
 | `Archive` | `/archive/` | 文章时间归档 |
 | `Friends` | `/friends/` | 友情链接与博友圈 |
 | `Moments` | `/moments/` | 动态与说说广场 |
-| `Anime` | `/anime/` | 番剧与追番列表 |
+| `Books` | `/books/` | 读书与书单列表 |
 | `Compass` | `/compass/` | 常用网址与罗盘导航 |
 | `Skills` | `/skills/` | 个人专业技能清单 |
 | `Projects` | `/projects/` | 开源项目与作品集 |

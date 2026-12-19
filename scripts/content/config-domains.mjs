@@ -141,10 +141,10 @@ export const CONFIG_DOMAINS = Object.freeze([
 		module: "@/types/musicConfig",
 	},
 	{
-		key: "anime",
-		file: "anime",
-		type: "AnimeConfig",
-		module: "@/types/animeConfig",
+		key: "books",
+		file: "books",
+		type: "BooksConfig",
+		module: "@/types/booksConfig",
 	},
 	{
 		key: "font",

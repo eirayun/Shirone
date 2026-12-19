@@ -58,7 +58,7 @@ function createFixture() {
 	write(repo, "public/favicon/icon.svg", "<svg />");
 	write(repo, "public/assets/banner/desktop/legacy.webp", "old-banner");
 	write(repo, "public/assets/moments/thumbnails/demo-192.webp", "generated");
-	write(repo, "public/assets/anime/covers/demo.webp", "generated");
+	write(repo, "public/assets/books/covers/demo.webp", "generated");
 
 	// 内容仓：只提供 posts / data / assets/images / public 的一部分。
 	write(content, "content/posts/hello.md", "# hello");
@@ -192,7 +192,7 @@ describe("content sync", () => {
 			assert.ok(
 				exists(fixture, "public/assets/moments/thumbnails/demo-192.webp"),
 			);
-			assert.ok(exists(fixture, "public/assets/anime/covers/demo.webp"));
+			assert.ok(exists(fixture, "public/assets/books/covers/demo.webp"));
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
 		}
@@ -264,15 +264,14 @@ describe("content sync", () => {
 				accountRef: "42",
 				items: [],
 			});
-			write(fixture.content, "data/anime-snapshots/bilibili.json", snapshot);
-
+			
 			const { status } = runSync(fixture);
 
 			assert.equal(status, 0);
 			// 快照路径刻意不在 PROTECTED_PATHS 内：同步方向允许内容仓提供（基线 / 纯静态数据源），
-			// 导出侧永不回写； anime:sync 成功抓取后才会覆盖 <provider>.json。
+			// 书单纯本地数据，无快照同步。
 			assert.equal(
-				read(fixture, "src/data/anime-snapshots/bilibili.json"),
+				read(fixture, "src/data/books.ts"),
 				snapshot,
 			);
 		} finally {

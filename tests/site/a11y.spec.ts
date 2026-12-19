@@ -18,7 +18,7 @@ const pages = [
 	{ name: "归档", path: "/archive/" },
 	{ name: "友链", path: "/friends/" },
 	{ name: "动态", path: "/moments/" },
-	{ name: "番剧", path: "/anime/" },
+	{ name: "读书", path: "/books/" },
 	{ name: "站点罗盘", path: "/compass/" },
 	{ name: "技能", path: "/skills/" },
 	{ name: "项目", path: "/projects/" },

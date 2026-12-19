@@ -1,0 +1,33 @@
+---
+/**
+ * 读书页：数据经 utils/books-data（纯本地数据）构建期取得后交给客户端岛渲染（筛选/过渡/分页均为交互态）。
+ */
+import BookSection from "@components/organisms/BookSection.svelte";
+import I18nKey from "@i18n/i18nKey";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { resolveI18nText } from "@utils/i18n-utils";
+import { booksConfig } from "@/config/booksConfig";
+import { getBookList } from "../utils/books-data";
+
+if (!booksConfig.enable) {
+	return Astro.redirect("/404/");
+}
+
+const pageTitle = resolveI18nText(booksConfig.title, I18nKey.books);
+const pageDescription = resolveI18nText(
+	booksConfig.description,
+	I18nKey.booksBanner,
+);
+
+const books = await getBookList();
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription} page="books">
+	<BookSection
+		books={books}
+		title={pageTitle}
+		subtitle={pageDescription}
+		pageSize={booksConfig.pageSize}
+		client:visible
+	/>
+</MainGridLayout>

@@ -2,7 +2,7 @@
 /**
  * 站点罗盘页主体（有机体）：页头 + 搜索/分组筛选 + 分组陈列。
  * 数据由页面层构建期传入（本地数据源，零运行时请求）。
- * 筛选与站内 friends/moments/anime 同一交互语言：
+ * 筛选与站内 friends/moments/books 同一交互语言：
  * - 分组 chips 单选过滤（再点取消恢复全部）：切换时走站内同款 LoadingIndicator
  *   三段过渡（loading → 淡出 → 列表 stagger 揭幕）；搜索即时过滤（label/note/域名），
  *   每键直接收放、不闪加载器（与 MomentSection 的搜索/标签分工一致）；
@@ -199,7 +199,7 @@ onMount(() => {
 <style lang="stylus">
 @import "../../styles/breakpoints.styl"
 
-/* 卡片容器（Card 原子根）移动端收窄内边距（同 anime/moment 风格） */
+/* 卡片容器（Card 原子根）移动端收窄内边距（同 book/moment 风格） */
 .compass-section
 	display: block
 

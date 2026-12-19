@@ -52,7 +52,7 @@ const EXPORT_RULES = [
 	{
 		repo: "src/data",
 		content: "data",
-		exclude: ["src/data/anime-snapshots/**"],
+		exclude: [],
 	},
 	{ repo: "src/assets/images", content: "assets/images" },
 	{ repo: "public/images", content: "public/images" },
@@ -60,9 +60,9 @@ const EXPORT_RULES = [
 	{ repo: "public/assets/music", content: "public/assets/music" },
 	{ repo: "public/assets/projects", content: "public/assets/projects" },
 	{
-		repo: "public/assets/anime",
-		content: "public/assets/anime",
-		exclude: ["public/assets/anime/covers/**"],
+		repo: "public/assets/books",
+		content: "public/assets/books",
+		exclude: ["public/assets/books/covers/**"],
 	},
 ];
 
@@ -77,7 +77,7 @@ const GITIGNORE_ENTRIES = [
 	"/public/assets/banner/",
 	"/public/assets/music/",
 	"/public/assets/projects/",
-	"/public/assets/anime/*.webp",
+	"/public/assets/books/*.webp",
 ];
 
 const GITIGNORE_HEADER =
@@ -404,7 +404,7 @@ function untrackPaths() {
 		"public/assets/banner",
 		"public/assets/music",
 		"public/assets/projects",
-		"public/assets/anime/*.webp",
+		"public/assets/books/*.webp",
 	];
 	if (!options.apply) return pathspecs;
 	for (const pathspec of pathspecs) {

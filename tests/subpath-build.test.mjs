@@ -29,7 +29,7 @@ test("subpath build output does not contain un-prefixed theme internal routes", 
 	}
 
 	const brokenRoutePattern =
-		/(?:href|src)="\/(?:archive|friends|moments|anime|compass|albums|about|categories|tags|projects|skills|devices|timeline)(?:\/|\?|")/g;
+		/(?:href|src)="\/(?:archive|friends|moments|books|compass|albums|about|categories|tags|projects|skills|devices|timeline)(?:\/|\?|")/g;
 
 	const violations = [];
 	for (const file of htmlFiles) {

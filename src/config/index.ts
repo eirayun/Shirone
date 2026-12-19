@@ -10,10 +10,10 @@
 export { aboutConfig } from "./aboutConfig";
 export { albumsConfig } from "./albumsConfig";
 export {
-	animeConfig,
-	resolveAnimeOptions,
-	resolvedAnimeOptions,
-} from "./animeConfig";
+	booksConfig,
+	resolveBooksOptions,
+	resolvedBooksOptions,
+} from "./booksConfig";
 export { announcementConfig } from "./announcementConfig";
 export {
 	type ArticleDiscoveryOptions,

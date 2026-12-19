@@ -199,7 +199,7 @@ $effect(() => {
 	if (postListMode === lastAppliedMode) return;
 	lastAppliedMode = postListMode;
 	storeMode(postListMode);
-	// 全局广播：番剧页等其它消费方（.anime-list）跟随切换并各自 FLIP
+	// 全局广播：书单页等其它消费方跟随切换并各自 FLIP
 	window.dispatchEvent(
 		new CustomEvent(LAYOUT_MODE_CHANGE_EVENT, {
 			detail: { layout: postListMode },

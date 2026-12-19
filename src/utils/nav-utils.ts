@@ -81,7 +81,7 @@ export function resolvePageKey(
 	if (pathname === "/archive") return "archive";
 	if (pathname === "/friends") return "friends";
 	if (pathname === "/moments") return "moments";
-	if (pathname === "/anime") return "anime";
+	if (pathname === "/books") return "books";
 	if (pathname === "/compass") return "compass";
 	if (pathname === "/skills") return "skills";
 	if (pathname === "/projects") return "projects";

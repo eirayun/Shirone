@@ -33,10 +33,10 @@ async function waitForList(page: Page, domain: string) {
 	await expect(
 		page
 			.locator("astro-island[ssr]")
-			.filter({ has: page.locator(".friend-section, .anime-section") }),
+			.filter({ has: page.locator(".friend-section, .book-section") }),
 	).toHaveCount(0);
 	await expect(
-		page.locator(`.${domain === "anime" ? "anime-card" : "friend-card"}`),
+		page.locator(`.${domain === "book" ? "book-card" : "friend-card"}`),
 	).toHaveCount(12);
 	await page.waitForFunction(() =>
 		getComputedStyle(document.documentElement)
@@ -91,9 +91,9 @@ test.beforeEach(async ({ page }) => {
 	);
 });
 
-for (const domain of ["friends", "anime"]) {
-	const prefix = domain === "friends" ? "friend" : "anime";
-	const title = domain === "friends" ? "Friend" : "Anime";
+for (const domain of ["friends", "book"]) {
+	const prefix = domain === "friends" ? "friend" : "book";
+	const title = domain === "friends" ? "Friend" : "Book";
 	test(`${domain}: local history works when Swup starts before hydration`, async ({
 		page,
 	}) => {
@@ -188,7 +188,7 @@ for (const domain of ["friends", "anime"]) {
 		await expectToolsBelowNavbar(page, prefix);
 		await page
 			.getByRole("button", {
-				name: domain === "friends" ? "Alpha" : "Watching",
+				name: domain === "friends" ? "Alpha" : "Reading",
 				exact: true,
 			})
 			.click();
@@ -196,14 +196,14 @@ for (const domain of ["friends", "anime"]) {
 		await expect(page.locator(`.${prefix}-card`)).toHaveCount(12);
 		await next(page).click();
 		await expect(page).toHaveURL(
-			domain === "friends" ? /tag=Alpha.*page=2/ : /status=watching.*page=2/,
+			domain === "friends" ? /tag=Alpha.*page=2/ : /status=reading.*page=2/,
 		);
 		await expect(page.locator(`.${prefix}-card__title`).first()).toHaveText(
 			`${title} 025`,
 		);
-		if (domain === "anime") {
+		if (domain === "book") {
 			await page.getByRole("button", { name: "List", exact: true }).click();
-			await expect(page.locator(".anime-list")).toHaveClass(/anime-list--list/);
+			await expect(page.locator(".book-list")).toHaveClass(/book-list--list/);
 			await expect(page).toHaveURL(/page=2/);
 		}
 	});
@@ -239,7 +239,7 @@ for (const domain of ["friends", "anime"]) {
 		await expectToolsBelowNavbar(page, prefix);
 		await page.locator("[data-pagination-peer]").click();
 		await expect(page).toHaveURL(
-			new RegExp(`${root + (domain === "friends" ? "anime" : "friends")}/$`),
+			new RegExp(`${root + (domain === "friends" ? "book" : "friends")}/$`),
 		);
 		await page.goBack();
 		await expect(page).toHaveURL(/page=8/);
@@ -301,16 +301,16 @@ test("slow covers and avatars stay local, failed and cached images settle", asyn
 	const coverGate = new Promise<void>((resolve) => {
 		release = resolve;
 	});
-	await page.route("**/pagination-media/anime-1.svg", async (route) => {
+	await page.route("**/pagination-media/book-1.svg", async (route) => {
 		await coverGate;
 		await route.fulfill({ contentType: "image/svg+xml", body: media });
 	});
-	await ready(page, "anime");
-	const cover = page.locator(".anime-card__cover").first();
+	await ready(page, "book");
+	const cover = page.locator(".book-card__cover").first();
 	await expect(cover.locator("img")).toHaveCSS("opacity", "0");
 	await expect(cover.locator(".m3-skeleton")).toBeVisible();
 	const coverBefore = await cover.boundingBox();
-	await expect(page.locator(".anime-card__title").first()).toBeVisible();
+	await expect(page.locator(".book-card__title").first()).toBeVisible();
 	release();
 	await expect(cover.locator("img")).toHaveAttribute(
 		"data-image-state",
@@ -318,14 +318,14 @@ test("slow covers and avatars stay local, failed and cached images settle", asyn
 	);
 	await expect(cover.locator("img")).toHaveCSS("opacity", "1");
 	expect(await cover.boundingBox()).toEqual(coverBefore);
-	await page.unroute("**/pagination-media/anime-1.svg");
+	await page.unroute("**/pagination-media/book-1.svg");
 	await page.route("**/pagination-media/*-1.svg", (route) => route.abort());
-	await ready(page, "anime");
-	await expect(page.locator(".anime-card__placeholder").first()).toBeVisible();
-	await expect(page.locator(".anime-card__cover").first()).toHaveAccessibleName(
-		"Anime 001 8",
+	await ready(page, "book");
+	await expect(page.locator(".book-card__placeholder").first()).toBeVisible();
+	await expect(page.locator(".book-card__cover").first()).toHaveAccessibleName(
+		"Book 001 8",
 	);
-	await expect(page.locator(".anime-card__cover-img").nth(1)).toHaveAttribute(
+	await expect(page.locator(".book-card__cover-img").nth(1)).toHaveAttribute(
 		"data-image-state",
 		"loaded",
 	);
@@ -342,7 +342,7 @@ test("real Swup wait shows route progress and all failure exits clear it", async
 	const gate = new Promise<void>((resolve) => {
 		release = resolve;
 	});
-	await page.route("**/pagination-regression/anime/**", async (route) => {
+	await page.route("**/pagination-regression/book/**", async (route) => {
 		const response = await route.fetch();
 		await gate;
 		await route.fulfill({ response });
@@ -350,7 +350,7 @@ test("real Swup wait shows route progress and all failure exits clear it", async
 	await page.locator("[data-pagination-peer]").click();
 	await expect(page.locator(".route-progress")).toHaveCSS("opacity", "1");
 	release();
-	await expect(page.locator(".anime-card")).toHaveCount(12);
+	await expect(page.locator(".book-card")).toHaveCount(12);
 	await expect(page.locator(".route-progress")).toHaveCSS("opacity", "0");
 	// The real visit ends after `page:view`, and `visit:end` clears the shell
 	// classes by hiding the bar; wait for that before synthesising events, or a
@@ -385,7 +385,7 @@ test("repeated soft visits keep one owner for list history", async ({
 			"Friend 013",
 		);
 		await page.locator("[data-pagination-peer]").click();
-		await expect(page.locator(".anime-card")).toHaveCount(12);
+		await expect(page.locator(".book-card")).toHaveCount(12);
 		await page.locator("[data-pagination-peer]").click();
 		await expect(page.locator(".friend-card__title").first()).toHaveText(
 			"Friend 001",
@@ -477,9 +477,9 @@ test("SSR keeps every entry accessible without JavaScript", async ({
 		await page.route("**/pagination-media/**", (route) =>
 			route.fulfill({ contentType: "image/svg+xml", body: media }),
 		);
-		for (const domain of ["friends", "anime"]) {
+		for (const domain of ["friends", "book"]) {
 			await page.goto(`${root + domain}/`, { waitUntil: "domcontentloaded" });
-			const prefix = domain === "friends" ? "friend" : "anime";
+			const prefix = domain === "friends" ? "friend" : "book";
 			await expect(page.locator(`.${prefix}-card`)).toHaveCount(85);
 			await expect(page.locator(`.${prefix}-card__title`).last()).toBeVisible();
 			await expect(pager(page)).toHaveCount(0);
@@ -518,18 +518,18 @@ for (const preference of ["system", "site"]) {
 	}) => {
 		if (preference === "system")
 			await page.emulateMedia({ reducedMotion: "reduce" });
-		await ready(page, "anime");
+		await ready(page, "book");
 		if (preference === "site")
 			await page.evaluate(() =>
 				document.documentElement.classList.add("motion-reduced"),
 			);
 		await next(page).click();
-		await expect(page.locator(".anime-card__title").first()).toHaveText(
-			"Anime 013",
+		await expect(page.locator(".book-card__title").first()).toHaveText(
+			"Book 013",
 		);
 		expect(
 			await page
-				.locator(".anime-card")
+				.locator(".book-card")
 				.first()
 				.evaluate(
 					(el) =>

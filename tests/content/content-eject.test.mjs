@@ -42,14 +42,13 @@ function createFixture() {
 	write(repo, "src/content/posts/hello.md", "# hello");
 	write(repo, "src/content/spec/about.md", "# about");
 	write(repo, "src/data/projects.ts", "export const projectsData = [];");
-	write(repo, "src/data/anime-snapshots/.gitkeep", "");
-	write(repo, "src/assets/images/demo-avatar.webp", "avatar");
+		write(repo, "src/assets/images/demo-avatar.webp", "avatar");
 	write(repo, "src/assets/fonts/Theme-Font.ttf", "font");
 	write(repo, "public/favicon/icon.svg", "<svg />");
 	write(repo, "public/images/moments/photo.webp", "photo");
 	write(repo, "public/assets/banner/desktop/1.webp", "banner");
-	write(repo, "public/assets/anime/show.webp", "anime");
-	write(repo, "public/assets/anime/covers/generated.webp", "generated");
+	write(repo, "public/assets/books/show.webp", "book");
+	write(repo, "public/assets/books/covers/generated.webp", "generated");
 
 	git(repo, ["init", "--quiet", "--initial-branch", "main"]);
 	git(repo, ["config", "user.email", "test@example.com"]);
@@ -157,18 +156,15 @@ describe("content eject", () => {
 			assert.ok(
 				existsSync(join(fixture.out, "public/assets/banner/desktop/1.webp")),
 			);
-			assert.ok(existsSync(join(fixture.out, "public/assets/anime/show.webp")));
+			assert.ok(existsSync(join(fixture.out, "public/assets/books/show.webp")));
 
 			// 主题自有资产与构建期生成物不导出。
 			assert.ok(!existsSync(join(fixture.out, "assets/fonts/Theme-Font.ttf")));
 			assert.ok(!existsSync(join(fixture.out, "public/favicon/icon.svg")));
 			assert.ok(
 				!existsSync(
-					join(fixture.out, "public/assets/anime/covers/generated.webp"),
+					join(fixture.out, "public/assets/books/covers/generated.webp"),
 				),
-			);
-			assert.ok(
-				!existsSync(join(fixture.out, "data/anime-snapshots/.gitkeep")),
 			);
 
 			// 内容仓起步文件。
@@ -199,7 +195,7 @@ describe("content eject", () => {
 
 			const gitignore = readFileSync(join(fixture.repo, ".gitignore"), "utf8");
 			assert.match(gitignore, /^\/src\/content\/$/m);
-			assert.match(gitignore, /^\/public\/assets\/anime\/\*\.webp$/m);
+			assert.match(gitignore, /^\/public\/assets\/books\/\*\.webp$/m);
 			// 原有规则不被破坏。
 			assert.match(gitignore, /^dist\/$/m);
 		} finally {

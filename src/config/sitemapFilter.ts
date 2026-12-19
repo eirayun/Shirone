@@ -1,6 +1,6 @@
 import { aboutConfig } from "./aboutConfig.ts";
 import { albumsConfig } from "./albumsConfig.ts";
-import { animeConfig } from "./animeConfig.ts";
+import { booksConfig } from "./booksConfig.ts";
 import { compassConfig } from "./compassConfig.ts";
 import { devicesConfig } from "./devicesConfig.ts";
 import { friendsConfig } from "./friendsConfig.ts";
@@ -19,7 +19,7 @@ export function getDisabledPages(): string[] {
 	if (timelineConfig.enable === false) disabled.push("timeline");
 	if (devicesConfig.enable === false) disabled.push("devices");
 	if (gamesConfig.enable === false) disabled.push("games");
-	if (animeConfig.enable === false) disabled.push("anime");
+	if (booksConfig.enable === false) disabled.push("books");
 	if (aboutConfig.enable === false) disabled.push("about");
 	if (friendsConfig.enable === false) disabled.push("friends");
 	if (momentsConfig.enable === false) disabled.push("moments");

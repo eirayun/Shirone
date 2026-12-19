@@ -115,7 +115,7 @@ export function resolvePaths(
 	// them as a sibling of `src/config/`, in `src/data/`. Reading the
 	// package-mode shape here (`src/config/data`, which does not exist) made the
 	// font pipeline silently skip every `src/data/*.ts` module when subsetting,
-	// dropping glyphs that appear only in friends/projects/anime entries.
+	// dropping glyphs that appear only in friends/projects/books entries.
 	const dataDir = options.paths?.data
 		? toAbsolute(projectRoot, options.paths.data)
 		: isThemeRepo

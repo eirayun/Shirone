@@ -10,11 +10,11 @@ let owned = false;
 export async function createPaginationPages() {
 	await mkdir(directory); // Fail if a developer already owns this path.
 	owned = true;
-	for (const [name, anime, pageSize, delayed] of [
+	for (const [name, book, pageSize, delayed] of [
 		["friends", false, 12],
-		["anime", true, 12],
+		["book", true, 12],
 		["friends-delayed", false, 12, true],
-		["anime-delayed", true, 12, true],
+		["book-delayed", true, 12, true],
 		["small", false, 5],
 		["invalid", false, 0],
 		["window", false, 10],
@@ -23,22 +23,22 @@ export async function createPaginationPages() {
 			"---",
 			'import MainGridLayout from "@layouts/MainGridLayout.astro";',
 			'import Section from "@components/organisms/' +
-				(anime ? "Anime" : "Friend") +
+				(book ? "Book" : "Friend") +
 				'Section.svelte";',
 			"const items = Array.from({length: 85}, (_, i) => ({",
-			anime
-				? 'title: "Anime " + String(i + 1).padStart(3, "0"), cover: "/pagination-media/anime-" + (i + 1) + ".svg", link: "https://example.test/" + i, status: i % 2 ? "completed" : "watching", rating: 8, year: "2026", genres: ["Fixture"]'
+			book
+				? 'title: "Book " + String(i + 1).padStart(3, "0"), cover: "/pagination-media/book-" + (i + 1) + ".svg", link: "https://example.test/" + i, status: i % 2 ? "finished" : "reading", rating: 8, year: "2026", categories: ["Fixture"]'
 				: 'id: i, title: "Friend " + String(i + 1).padStart(3, "0"), imgurl: "/pagination-media/friend-" + (i + 1) + ".svg", desc: "Fixture", siteurl: "https://example.test/" + i, tags: [i % 2 ? "Beta" : "Alpha"]',
 			"}));",
 			"---",
 			'<MainGridLayout title="Pagination fixture" page="' +
-				(anime ? "anime" : "friends") +
+				(book ? "books" : "friends") +
 				'">',
 			'<a data-pagination-peer href="/pagination-regression/' +
-				(anime ? "friends" : "anime") +
+				(book ? "friends" : "book") +
 				'/">Peer</a>',
 			"<Section " +
-				(anime ? "animes" : "friends") +
+				(book ? "books" : "friends") +
 				"={items} pageSize={" +
 				pageSize +
 				(delayed

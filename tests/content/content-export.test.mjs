@@ -264,11 +264,9 @@ function createFixture({ contentRepoGit = true, manifest } = {}) {
 	// 主题自有资产与构建期生成物：导出必须原样放过它们。
 	write(code, "public/favicon/favicon.ico", "icon\n");
 	write(code, "public/assets/moments/thumbnails/a-192.webp", "thumb\n");
-	write(code, "public/assets/anime/covers/x.webp", "cover\n");
+	write(code, "public/assets/books/covers/x.webp", "cover\n");
 	write(code, "src/assets/fonts/.subset/x.woff2", "font\n");
-	write(code, "src/data/anime-snapshots/bangumi.json", "{}\n");
-	write(code, "src/data/anime-snapshots/.gitkeep", "");
-	write(code, "src/components/Card.astro", "<div>card</div>\n");
+			write(code, "src/components/Card.astro", "<div>card</div>\n");
 
 	commitAll(code, "chore: initial code");
 
@@ -708,7 +706,7 @@ describe("content:export 内容文件导出", () => {
 		assert.equal(git(content, ["status", "--porcelain", "-uall"]), "");
 	});
 
-	it("PROTECTED_PATHS、anime-snapshots 与 .gitkeep 永不导出", () => {
+	it("PROTECTED_PATHS 与 .gitkeep 永不导出", () => {
 		const { code, content } = createFixture();
 
 		const output = exportRun(code, ["--yes"]);
@@ -716,7 +714,7 @@ describe("content:export 内容文件导出", () => {
 		assert.match(output, /\[Exempt\]/i);
 		for (const path of [
 			"public/assets/moments/thumbnails/a-192.webp",
-			"public/assets/anime/covers/x.webp",
+			"public/assets/books/covers/x.webp",
 			"assets/fonts/.subset/x.woff2",
 		]) {
 			assert.equal(
@@ -728,9 +726,7 @@ describe("content:export 内容文件导出", () => {
 		// 快照与 .gitkeep 不属于「同步报错」的生成物（同步方向允许内容仓提供），
 		// 导出侧只是永不回写：避免把基线/占位文件倒灌进内容仓。
 		for (const path of [
-			"data/anime-snapshots/bangumi.json",
-			"data/anime-snapshots/.gitkeep",
-		]) {
+								]) {
 			assert.equal(
 				existsSync(join(content, path)),
 				false,
@@ -972,7 +968,7 @@ export const userConfigSources = [];
 			"src/user/user-config.ts",
 			`export const userConfigOverrides = {
 	comment: { twikoo: { envId: "https://my-twikoo.vercel.app" } },
-	anime: { token: "ghp_0123456789abcdefghijklmnopqrstuvwxyz" },
+	books: { token: "ghp_0123456789abcdefghijklmnopqrstuvwxyz" },
 	llms: { excludeTags: ["secret", "private"] },
 };
 export const userConfigSources = [];
@@ -982,12 +978,12 @@ export const userConfigSources = [];
 		const output = exportRun(code, ["--yes", "--config", "--force"]);
 
 		assert.match(output, /looks like credentials/i);
-		assert.match(output, /anime\.yaml's token/);
+		assert.match(output, /books\.yaml's token/);
 		assert.doesNotMatch(output, /envId.*looks like credentials/i);
 		// excludeTags 的值里带 "secret" 字样，但键名无关，不该误报。
 		assert.doesNotMatch(output, /excludeTags/);
 		// 告警不阻断：文件照写。
-		assert.equal(existsSync(join(content, "config/anime.yaml")), true);
+		assert.equal(existsSync(join(content, "config/books.yaml")), true);
 	});
 
 	it("物化状态落后于内容仓时拒绝执行，避免把旧值写回去", () => {

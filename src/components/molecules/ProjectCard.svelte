@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
  * 项目卡片（分子）：统一卡片壳 + 单一骨架，无断点分叉。
- * - 卡片壳对齐站点卡片语言（FriendCard/AnimeCard/SkillCard）：
+ * - 卡片壳对齐站点卡片语言（FriendCard/BookCard/SkillCard）：
  *   --card-bg + outline-variant 描边 + corner-l，hover 升级描边与 elevation-2；
  * - 代表项目（featured）：高亮边框渐变 + Featured 徽章；
  * - 有封面：通栏 16/9 媒体区（aspect-ratio 锁高 + object-fit: cover），
@@ -10,7 +10,7 @@
  * - 无封面：回退为精致图标瓷砖头（图标 + 标题/阶段并排），不保留空图槽；
  * - 阶段为 tonal pill：语义色经 inline --project-phase-color 注入
  *   （shipped → tertiary / building → primary / exploring → secondary，
- *   与 ANIME_STATUS_META 的角色映射同源），避免动态 class 触发
+ *   与 BOOK_STATUS_META 的角色映射同源），避免动态 class 触发
  *   Svelte unused-CSS 剥离（见 rules/pitfalls.md 1.6）；
  * - 技术栈微胶囊（micro-badges）：统一 tonal pill 风格；
  * - 操作链接：M3 胶囊操作按钮，带图标与交互动效；

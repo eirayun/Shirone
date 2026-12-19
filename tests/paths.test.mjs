@@ -180,16 +180,16 @@ test("normalises Vite filesystem IDs and Windows drive paths", () => {
 
 test("normalises relative override keys with Windows case-insensitive semantics", () => {
 	assert.equal(
-		normalisePath("molecules/AnimeCard", { caseInsensitive: true }),
-		"molecules/animecard",
+		normalisePath("molecules/BookCard", { caseInsensitive: true }),
+		"molecules/bookcard",
 	);
 	assert.equal(
-		normalisePath("molecules/animecard", { caseInsensitive: true }),
-		"molecules/animecard",
+		normalisePath("molecules/bookcard", { caseInsensitive: true }),
+		"molecules/bookcard",
 	);
 	assert.equal(
-		normalisePath("molecules/AnimeCard", { caseInsensitive: false }),
-		"molecules/AnimeCard",
+		normalisePath("molecules/BookCard", { caseInsensitive: false }),
+		"molecules/BookCard",
 	);
 });
 

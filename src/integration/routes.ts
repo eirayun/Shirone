@@ -96,7 +96,7 @@ export function collectRoutes(pagesDir: string): ShironeRoute[] {
 
 /**
  * Filter out routes the user asked to drop. Patterns are matched loosely so
- * both `"/anime"` and `"anime"` work.
+ * both `"/books"` and `"books"` work.
  */
 export function filterRoutes(
 	routes: ShironeRoute[],

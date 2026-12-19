@@ -73,16 +73,14 @@ const ROOT = process.cwd();
  */
 const CLEAN_PROTECTED_PATHS = Object.freeze([
 	...PROTECTED_PATHS,
-	"src/data/anime-snapshots/**",
 	"**/.gitkeep",
 ]);
 
 /** `git clean` 的排除模式（gitignore 语法，`/` 前缀锚定仓库根）。 */
 const CLEAN_EXCLUDES = Object.freeze([
-	"/public/assets/anime/covers/**",
+	"/public/assets/books/covers/**",
 	"/public/assets/moments/thumbnails/**",
 	"/src/assets/fonts/.subset/**",
-	"/src/data/anime-snapshots/**",
 	"**/.gitkeep",
 	// 配置生成物由脚本自己按语义处理（user-config.ts 必须存在，否则构建直接失败）。
 	`/${GENERATED_CONFIG_FILE}`,
@@ -479,7 +477,7 @@ function reportPlan() {
 	}
 	if (isProtected("public/assets/moments/thumbnails/x.webp")) {
 		log(
-			"Build-time artifacts (moments thumbnails, anime covers & snapshots, subset fonts) and .gitkeep files are exempted and will not be deleted.",
+			"Build-time artifacts (moments thumbnails, book covers, subset fonts) and .gitkeep files are exempted and will not be deleted.",
 		);
 	}
 }

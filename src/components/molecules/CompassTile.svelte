@@ -2,7 +2,7 @@
 /**
  * 站点瓷砖（分子，纯展示）：44×44 图标 + 站点名 + 一行说明，整卡外链。
  * 形态为竖向瓷砖（区别于参考实现的横排描边小卡）：底色与站内卡片一致
- * （card-bg + outline-variant 边框，同 anime/friends 语言），hover 时
+ * （card-bg + outline-variant 边框，同 books/friends 语言），hover 时
  * 边框加深 + 阴影抬起 + 图标上浮；原创辨识度由竖向形态与图标 hover 上浮承担。
  * 图标四态（本地判定，不依赖第三方 favicon 服务），优先级：
  * 1. image（用户自定义图片 URL，http(s)/绝对路径）→ lazy img，onerror 降级首字母块；

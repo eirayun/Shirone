@@ -2,7 +2,7 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { aboutConfig } from "@/config/aboutConfig";
 import { albumsConfig } from "@/config/albumsConfig";
-import { animeConfig } from "@/config/animeConfig";
+import { booksConfig } from "@/config/booksConfig";
 import { compassConfig } from "@/config/compassConfig";
 import { devicesConfig } from "@/config/devicesConfig";
 import { friendsConfig } from "@/config/friendsConfig";
@@ -56,11 +56,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:auto-awesome-outline-rounded",
 		pageKey: "moments",
 	},
-	Anime: {
-		name: i18n(I18nKey.anime),
-		url: "/anime/",
-		icon: "material-symbols:live-tv-outline-rounded",
-		pageKey: "anime",
+	Books: {
+		name: i18n(I18nKey.books),
+		url: "/books/",
+		icon: "material-symbols:menu-book-outline-rounded",
+		pageKey: "books",
 	},
 	Compass: {
 		name: i18n(I18nKey.compass),
@@ -139,8 +139,9 @@ const defaultNavBarConfig: NavBarConfig = {
 		LinkPresets.Moments,
 		LinkPresets.Albums,
 		LinkPresets.Series,
+		LinkPresets.Books,
 		LinkPresets.Compass,
-		LinkPresets.Friends,
+		
 		{
 			name: i18n(I18nKey.more),
 			icon: "material-symbols:apps-rounded",
@@ -148,7 +149,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				LinkPresets.Tags,
 				LinkPresets.Skills,
 				LinkPresets.Games,
-				LinkPresets.Anime,
+				LinkPresets.Friends,
 				LinkPresets.About,
 				LinkPresets.Timeline,
 				// LinkPresets.GitHub,
@@ -176,7 +177,7 @@ function resolveName(name: string): string {
 const unavailableFeatureRoutes: ReadonlySet<string> = new Set([
 	...(friendsConfig.enable ? [] : ["/friends"]),
 	...(momentsConfig.enable ? [] : ["/moments"]),
-	...(animeConfig.enable ? [] : ["/anime"]),
+	...(booksConfig.enable ? [] : ["/books"]),
 	...(compassConfig.enable ? [] : ["/compass"]),
 	...(albumsConfig.enable ? [] : ["/albums"]),
 	...(skillsConfig.enable ? [] : ["/skills"]),

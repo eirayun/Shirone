@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { aboutConfig } from "../../src/config/aboutConfig";
 import { albumsConfig } from "../../src/config/albumsConfig";
-import { animeConfig } from "../../src/config/animeConfig";
+import { booksConfig } from "../../src/config/booksConfig";
 import { compassConfig } from "../../src/config/compassConfig";
 import { devicesConfig } from "../../src/config/devicesConfig";
 import { friendsConfig } from "../../src/config/friendsConfig";
@@ -17,7 +17,7 @@ import { timelineConfig } from "../../src/config/timelineConfig";
 const featureRoutes: Array<[string, boolean, string]> = [
 	["friends", friendsConfig.enable, "/friends/"],
 	["moments", momentsConfig.enable, "/moments/"],
-	["anime", animeConfig.enable, "/anime/"],
+	["books", booksConfig.enable, "/books/"],
 	["compass", compassConfig.enable, "/compass/"],
 	["albums", albumsConfig.enable, "/albums/"],
 	["timeline", timelineConfig.enable, "/timeline/"],

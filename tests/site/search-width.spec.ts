@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const SEARCH_PAGES = [
 	{ path: "/albums/", selector: ".photo-hub__search" },
-	{ path: "/anime/", selector: ".anime-section__search" },
+	{ path: "/books/", selector: ".book-section__search" },
 	{ path: "/compass/", selector: ".compass-section__search" },
 	{ path: "/devices/", selector: ".devices-section__search" },
 	{ path: "/friends/", selector: ".friend-section__search" },

@@ -70,9 +70,9 @@ const found = [
 ```
 
 The same applies to any default path written into a config file — it will be
-resolved against the user's project. `animeConfig.ts` defaults its snapshot
-cache to `"src/data/anime-snapshots"`, which is why the pipeline rewrites that
-literal to `shirones/config/data/anime-snapshots` when it scaffolds the
+resolved against the user's project. `booksConfig.ts` defaults its data source
+to a local path, which is why the pipeline rewrites that
+literal to `shirones/config/data` when it scaffolds the
 template. A new default of this kind needs either a rewrite rule in
 `prepare-templates.mjs` or a path that is already correct in both layouts.
 

@@ -92,10 +92,9 @@ function createFixture({ ejected = false } = {}) {
 			"node_modules/",
 			"public/assets/moments/thumbnails/*",
 			"!public/assets/moments/thumbnails/.gitkeep",
-			"public/assets/anime/covers/*",
-			"!public/assets/anime/covers/.gitkeep",
+			"public/assets/books/covers/*",
+			"!public/assets/books/covers/.gitkeep",
 			"src/assets/fonts/.subset/",
-			"src/data/anime-snapshots/*.json",
 			// 真实仓库把生成的图标集合也 ignore 掉（.gitignore 第 45 行）；
 			// fixture 必须复刻这一点，否则清理后 git status 会出现 ?? src/generated/。
 			"src/generated/local-icon-collections.ts",
@@ -117,9 +116,8 @@ function createFixture({ ejected = false } = {}) {
 	// 主题自有资产与占位文件
 	write(root, "public/favicon/favicon.ico", "icon\n");
 	write(root, "public/assets/moments/thumbnails/.gitkeep", "");
-	write(root, "public/assets/anime/covers/.gitkeep", "");
-	write(root, "src/data/anime-snapshots/.gitkeep", "");
-	// 主题源码（清理范围之外）
+	write(root, "public/assets/books/covers/.gitkeep", "");
+		// 主题源码（清理范围之外）
 	write(root, "src/components/Card.astro", "<div>card</div>\n");
 
 	git(root, ["add", "."]);
@@ -173,10 +171,9 @@ function materialize(root) {
 	write(root, "content.lock.json", "{}\n");
 	// 构建期生成物：必须在清理后原样保留
 	write(root, "public/assets/moments/thumbnails/a-192.webp", "thumb\n");
-	write(root, "public/assets/anime/covers/x.webp", "cover\n");
+	write(root, "public/assets/books/covers/x.webp", "cover\n");
 	write(root, "src/assets/fonts/.subset/x.woff2", "font\n");
-	write(root, "src/data/anime-snapshots/bangumi.json", "{}\n");
-}
+	}
 
 function latestBackup(root) {
 	const parent = join(root, ".content-backup");
@@ -267,12 +264,10 @@ describe("content:clean 清理范围与分类", () => {
 
 		for (const path of [
 			"public/assets/moments/thumbnails/a-192.webp",
-			"public/assets/anime/covers/x.webp",
+			"public/assets/books/covers/x.webp",
 			"src/assets/fonts/.subset/x.woff2",
-			"src/data/anime-snapshots/bangumi.json",
-			"public/assets/moments/thumbnails/.gitkeep",
-			"src/data/anime-snapshots/.gitkeep",
-		]) {
+						"public/assets/moments/thumbnails/.gitkeep",
+					]) {
 			assert.equal(existsSync(join(root, path)), true, `${path} 不应被删除`);
 		}
 	});

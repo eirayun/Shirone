@@ -90,7 +90,7 @@ export interface ShironesOptions {
 	injectRoutes?: boolean;
 
 	/**
-	 * Route patterns to skip when injecting, e.g. `["/anime", "/devices"]`.
+	 * Route patterns to skip when injecting, e.g. `["/books", "/devices"]`.
 	 * Useful to drop pages whose data you do not maintain.
 	 */
 	excludeRoutes?: string[];

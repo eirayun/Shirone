@@ -1,10 +1,10 @@
 import { mount, tick } from "svelte";
 import Icon from "../../../src/components/atoms/display/Icon.svelte";
-import AnimeCard from "../../../src/components/molecules/AnimeCard.svelte";
+import BookCard from "../../../src/components/molecules/BookCard.svelte";
 import CalendarView from "../../../src/components/molecules/CalendarView.svelte";
 import ListPagination from "../../../src/components/molecules/ListPagination.svelte";
 import { siteConfig } from "../../../src/config/siteConfig.ts";
-import type { AnimeItem } from "../../../src/data/anime.ts";
+import type { BookItem } from "../../../src/data/books.ts";
 
 export function mountIconProbe(target: HTMLElement, dataIcon?: string) {
 	const props = {
@@ -14,16 +14,16 @@ export function mountIconProbe(target: HTMLElement, dataIcon?: string) {
 	return mount(Icon, { target, props: props as never });
 }
 
-export function mountAnimeCardProbe(target: HTMLElement) {
-	const anime: AnimeItem = {
-		title: "Accessible anime title",
-		link: "https://example.invalid/anime",
-		status: "completed",
+export function mountBookCardProbe(target: HTMLElement) {
+	const book: BookItem = {
+		title: "Accessible book title",
+		link: "https://example.invalid/book",
+		status: "finished",
 		rating: 8.5,
 		year: "2026",
-		genres: [],
+		categories: [],
 	};
-	return mount(AnimeCard, { target, props: { anime } });
+	return mount(BookCard, { target, props: { book } });
 }
 
 export function mountCalendarProbe(target: HTMLElement, locale: string) {
