@@ -1,8 +1,8 @@
 <script lang="ts">
 /**
  * 动态图片画廊（分子）：两段式看图。
- * 网格态：按数量自适应（1 单图直进灯箱 / 2 与 4 双列方格 / 3 拼 1大+2小 /
- * 5+ 三列封顶 6 块 +N 折叠，桌面端限宽防格子过大）。
+ * 网格态：单图 4:3 直进灯箱；多图统一为一行 3 张等大正方瓦片（1:1），
+ * 超过 6 张时第 6 格右上角 +N 展开胶囊，点击在下方继续按 3 列展开。
  * 查看器态：卡片内展开主舞台 + tonal 圆形前后切换 + 计数 chip + 缩略图条
  * （active 高亮并自动居中），点大图或「查看原图」经 Fancybox API 进灯箱轮播。
  * 键盘：←/→ 切换、Home/End 首尾、Esc 收起；开合带焦点管理与 emphasized 入场动效。
@@ -40,13 +40,25 @@ const visibleImages = $derived(
 const remainder = $derived(
 	images.length > MAX_TILES ? images.length - MAX_TILES : 0,
 );
-const gridVariant = $derived.by(() => {
-	if (images.length === 1) return "single";
-	/* 3 图走「1 大 + 2 小」拼图，避免双列网格的 2+1 孤儿行 */
-	if (images.length === 3) return "mosaic";
-	if (images.length <= 4) return "pair";
-	return "trio";
-});
+const hiddenImages = $derived(
+	images.length > MAX_TILES ? images.slice(MAX_TILES) : [],
+);
+/** 超过 6 张时第 6 格作为展开/收起开关，其余照片在网格下方淡入。 */
+let expanded = $state(false);
+/** 单图独立 4:3 展示，其余全部统一 3 列等大瓦片。 */
+const gridVariant = $derived(images.length === 1 ? "single" : "grid");
+
+function handleTileClick(i: number) {
+	if (images.length === 1) {
+		openLightbox(0);
+		return;
+	}
+	if (remainder > 0 && i === MAX_TILES - 1) {
+		expanded = !expanded;
+		return;
+	}
+	openViewer(i);
+}
 
 function openViewer(i: number) {
 	lastIndex = i;
@@ -58,9 +70,9 @@ async function collapseViewer() {
 	viewing = false;
 	// 等网格重新挂载后，把焦点还给当初点击的瓦片
 	await tick();
-	(gridEl?.children[lastIndex] as HTMLButtonElement | undefined)?.focus({
-		preventScroll: true,
-	});
+	gridEl
+		?.querySelectorAll<HTMLButtonElement>(".moment-card__tile")
+		[lastIndex]?.focus({ preventScroll: true });
 }
 
 function openLightbox(i: number) {
@@ -103,13 +115,20 @@ function handleKeydown(event: KeyboardEvent) {
 	}
 }
 
-function tileLabel(i: number) {
+function imageLabel(i: number) {
 	const label = `${i18n(I18nKey.openImage)} ${i + 1}`;
 	const alt = images[i]?.alt;
-	const labelWithAlt = alt ? `${label}: ${alt}` : label;
-	return remainder > 0 && i === MAX_TILES - 1
-		? `${labelWithAlt} +${remainder}`
-		: labelWithAlt;
+	return alt ? `${label}: ${alt}` : label;
+}
+
+function tileLabel(i: number) {
+	const label = imageLabel(i);
+	if (remainder > 0 && i === MAX_TILES - 1) {
+		return expanded
+			? `${label} ${i18n(I18nKey.albumsCollapse)}`
+			: `${label} +${remainder} ${i18n(I18nKey.albumsExpand)}`;
+	}
+	return label;
 }
 
 function thumbnailSrc(image: MomentImage) {
@@ -120,16 +139,10 @@ function markViewerImageLoaded(src: string) {
 	loadedViewerImages = new Set(loadedViewerImages).add(src);
 }
 
-function tileSizes(i: number) {
-	if (gridVariant === "single")
-		return "(max-width: 639px) calc(100vw - 6.25rem), 480px";
-	if (gridVariant === "pair")
-		return "(max-width: 639px) calc((100vw - 6.75rem) / 2), 240px";
-	if (gridVariant === "mosaic" && i === 0)
-		return "(max-width: 639px) calc((100vw - 6.75rem) * 0.66), 320px";
-	if (gridVariant === "mosaic")
-		return "(max-width: 639px) calc((100vw - 6.75rem) * 0.33), 160px";
-	return "(max-width: 639px) calc((100vw - 7.25rem) / 3), 200px";
+function tileSizes() {
+	return gridVariant === "single"
+		? "(max-width: 639px) calc(100vw - 6.25rem), 480px"
+		: "(max-width: 639px) calc((100vw - 7.25rem) / 3), 240px";
 }
 
 // 打开时聚焦查看器容器（键盘立即可用）
@@ -147,6 +160,52 @@ $effect(() => {
 	});
 });
 </script>
+
+{#snippet galleryTile(image: MomentImage, i: number)}
+	<button
+		type="button"
+		class="moment-card__tile"
+		class:moment-card__tile--single={gridVariant === "single"}
+		class:moment-card__tile--toggle={remainder > 0 && i === MAX_TILES - 1}
+		aria-label={tileLabel(i)}
+		aria-expanded={remainder > 0 && i === MAX_TILES - 1
+			? expanded
+			: undefined}
+		onclick={() => handleTileClick(i)}
+	>
+		{#if startedTiles.has(image.src) && !loadedTiles.has(image.src)}
+			<span class="moment-card__tile-loading" aria-hidden="true">
+				<LoadingIndicator contained size={28} />
+			</span>
+		{/if}
+		<img
+			src={thumbnailSrc(image)}
+			srcset={image.thumbnailSrcset}
+			sizes={tileSizes()}
+			alt={image.alt}
+			loading="lazy"
+			decoding="async"
+			class:moment-card__tile-img--loaded={loadedTiles.has(image.src)}
+			onloadstart={() => (startedTiles = new Set(startedTiles).add(image.src))}
+			onload={() => (loadedTiles = new Set(loadedTiles).add(image.src))}
+		/>
+		{#if remainder > 0 && i === MAX_TILES - 1}
+			<span
+				class="moment-card__more"
+				class:is-expanded={expanded}
+				aria-hidden="true"
+			>
+				{#if expanded}
+					<span>−</span>
+					<span>{i18n(I18nKey.albumsCollapse)}</span>
+				{:else}
+					<span>+{remainder}</span>
+					<span>{i18n(I18nKey.albumsExpand)}</span>
+				{/if}
+			</span>
+		{/if}
+	</button>
+{/snippet}
 
 {#if viewing}
 	<div
@@ -235,7 +294,7 @@ $effect(() => {
 					class="moment-viewer__thumb"
 					class:moment-viewer__thumb--active={i === index}
 					bind:this={thumbEls[i]}
-					aria-label={tileLabel(i)}
+					aria-label={imageLabel(i)}
 					aria-current={i === index}
 					onclick={() => (index = i)}
 				>
@@ -254,35 +313,17 @@ $effect(() => {
 {:else}
 	<div class="moment-card__gallery moment-card__gallery--{gridVariant}" bind:this={gridEl}>
 		{#each visibleImages as image, i (image.src + i)}
-			<button
-				type="button"
-				class="moment-card__tile"
-				class:moment-card__tile--single={gridVariant === "single"}
-				class:moment-card__tile--hero={gridVariant === "mosaic" && i === 0}
-				aria-label={tileLabel(i)}
-				onclick={() => (images.length === 1 ? openLightbox(0) : openViewer(i))}
-			>
-				{#if startedTiles.has(image.src) && !loadedTiles.has(image.src)}
-					<span class="moment-card__tile-loading" aria-hidden="true">
-						<LoadingIndicator contained size={28} />
-					</span>
-				{/if}
-				<img
-					src={thumbnailSrc(image)}
-					srcset={image.thumbnailSrcset}
-					sizes={tileSizes(i)}
-					alt={image.alt}
-					loading="lazy"
-					decoding="async"
-					class:moment-card__tile-img--loaded={loadedTiles.has(image.src)}
-					onloadstart={() => (startedTiles = new Set(startedTiles).add(image.src))}
-					onload={() => (loadedTiles = new Set(loadedTiles).add(image.src))}
-				/>
-				{#if remainder > 0 && i === MAX_TILES - 1}
-					<span class="moment-card__more">+{remainder}</span>
-				{/if}
-			</button>
+			{@render galleryTile(image, i)}
 		{/each}
+		{#if remainder > 0}
+			<div class="moment-card__gallery-extra" class:is-expanded={expanded}>
+				<div class="moment-card__gallery-extra-inner">
+					{#each hiddenImages as image, j (image.src + j)}
+						{@render galleryTile(image, j + MAX_TILES)}
+					{/each}
+				</div>
+			</div>
+		{/if}
 	</div>
 {/if}
 
@@ -292,25 +333,19 @@ $effect(() => {
 /* ===== 网格态（类名保持 moment-card__*，与卡片视觉一体） ===== */
 .moment-card__gallery
 	display: grid
+	grid-template-columns: repeat(3, minmax(0, 1fr))
 	gap: 0.5rem
 	margin-top: 0.875rem
 
-	/* 桌面端限宽：多图网格的格子保持精致尺度，窄屏自然全宽 */
-	&--pair
-		grid-template-columns: repeat(2, 1fr)
-		max-width: 30rem
-	/* 3 图拼图：左大图跨两行 + 右侧两方格，整体拼成一个正方形 */
-	&--mosaic
-		grid-template-columns: 2fr 1fr
-		grid-template-rows: 1fr 1fr
-		max-width: 30rem
-	&--trio
-		grid-template-columns: repeat(3, 1fr)
-		max-width: 38rem
+	/* 单图：固定 4:3 展示盒（限宽 30rem） */
+	&--single
+		grid-template-columns: minmax(0, 30rem)
 
 .moment-card__tile
 	position: relative
 	display: flex
+	min-width: 0
+	min-height: 0
 	padding: 0
 	border: none
 	overflow: hidden
@@ -322,6 +357,8 @@ $effect(() => {
 		outline: 2px solid var(--primary)
 		outline-offset: 2px
 	> img
+		position: absolute
+		inset: 0
 		display: block
 		width: 100%
 		height: 100%
@@ -339,16 +376,7 @@ $effect(() => {
 	&--single
 		aspect-ratio: 4 / 3
 		width: 100%
-		max-width: 30rem
 		border-radius: var(--shape-corner-l)
-		> img
-			height: 100%
-			object-fit: cover
-
-	/* 拼图大图：跨两行由行高撑满（与右列两方格等比成正方形） */
-	&--hero
-		grid-row: span 2
-		aspect-ratio: auto
 
 /* 瓦片加载指示器：lazy 图开始加载后出现，加载完成即卸载（避免离屏空转） */
 .moment-card__tile-loading
@@ -362,14 +390,51 @@ $effect(() => {
 
 .moment-card__more
 	position: absolute
-	inset: 0
-	display: flex
+	top: 0.5rem
+	right: 0.5rem
+	z-index: 1
+	display: inline-flex
 	align-items: center
-	justify-content: center
-	/* 图片折叠遮罩：站点规范允许的唯一固定黑/白叠加 */
-	background: rgb(0 0 0 / 60%)
-	color: rgb(255 255 255)
-	font: var(--m3e-type-title-large)
+	gap: 0.2rem
+	padding: 0.15rem 0.55rem
+	border-radius: var(--shape-corner-full)
+	background: rgb(15 23 42 / 55%)
+	backdrop-filter: blur(4px)
+	color: #fff
+	font: var(--m3e-type-label-small)
+	line-height: 1.5
+	white-space: nowrap
+	pointer-events: none
+	transition: background-color var(--m3e-duration-short) var(--m3e-easing-standard)
+
+.moment-card__tile:hover .moment-card__more,
+.moment-card__tile:focus-visible .moment-card__more
+	background: rgb(15 23 42 / 68%)
+
+/* 超过 6 张时，第 6 格作为展开/收起开关，其余照片在网格下方平滑展开 */
+.moment-card__gallery-extra
+	grid-column: 1 / -1
+	display: grid
+	grid-template-rows: 0fr
+	opacity: 0
+	visibility: hidden
+	transition: grid-template-rows var(--m3e-duration-medium) var(--m3e-easing-standard), opacity var(--m3e-duration-medium) var(--m3e-easing-standard), visibility 0s linear var(--m3e-duration-medium)
+	&.is-expanded
+		grid-template-rows: 1fr
+		opacity: 1
+		visibility: visible
+		transition: grid-template-rows var(--m3e-duration-medium) var(--m3e-easing-standard), opacity var(--m3e-duration-medium) var(--m3e-easing-standard), visibility 0s linear 0s
+		.moment-card__gallery-extra-inner
+			transform: none
+
+.moment-card__gallery-extra-inner
+	display: grid
+	grid-template-columns: repeat(3, 1fr)
+	gap: 0.5rem
+	min-height: 0
+	overflow: hidden
+	transform: translateY(-4px)
+	transition: transform var(--m3e-duration-medium) var(--m3e-easing-standard)
 
 /* ===== 查看器态（卡片内展开） ===== */
 .moment-viewer
@@ -507,10 +572,22 @@ $effect(() => {
 			width: 2.75rem
 			height: 2.75rem
 
-:global(html.motion-reduced) .moment-viewer__stage-btn > img
+:global(html.motion-reduced) .moment-viewer__stage-btn > img,
+:global(html.motion-reduced) .moment-card__more,
+:global(html.motion-reduced) .moment-card__gallery-extra,
+:global(html.motion-reduced) .moment-card__gallery-extra-inner
 	transition: none
 
+:global(html.motion-reduced) .moment-card__gallery-extra-inner
+	transform: none
+
 @media (prefers-reduced-motion: reduce)
-	.moment-viewer__stage-btn > img
+	.moment-viewer__stage-btn > img,
+	.moment-card__more,
+	.moment-card__gallery-extra,
+	.moment-card__gallery-extra-inner
 		transition: none
+
+	.moment-card__gallery-extra-inner
+		transform: none
 </style>

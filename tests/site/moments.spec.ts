@@ -50,34 +50,61 @@ test.describe("动态页", () => {
 		);
 	});
 
-	test("自适应图片网格（单图 / 2×2 / 三图拼图 / 三列 +N 折叠）", async ({
+	test("多图统一一行 3 张等大正方瓦片，超过 6 张可展开收起", async ({
 		page,
 	}) => {
-		// 3 图 → 「1 大 + 2 小」拼图（大图跨两行，无 2+1 孤儿行）
-		const mosaic = page.locator(".moment-card__gallery--mosaic");
-		await expect(mosaic).toHaveCount(1);
-		await expect(mosaic.locator(".moment-card__tile")).toHaveCount(3);
-		await expect(mosaic.locator(".moment-card__tile--hero")).toHaveCount(1);
-		// 4 图 → 2×2 双列网格
-		const pair = page.locator(".moment-card__gallery--pair");
-		await expect(pair).toHaveCount(1);
-		await expect(pair.locator(".moment-card__tile")).toHaveCount(4);
-		// 1 图 → 单图自然尺寸
-		await expect(
-			page.locator(".moment-card__gallery--single .moment-card__tile"),
-		).toHaveCount(1);
-		// 7 图 → 三列封顶 6 块 + 「+1」折叠遮罩
-		const trio = page.locator(".moment-card__gallery--trio");
-		await expect(trio.locator(".moment-card__tile")).toHaveCount(6);
-		await expect(trio.locator(".moment-card__more")).toHaveText("+1");
-		const thumbnail = mosaic.locator(".moment-card__tile img").first();
-		await expect(thumbnail).toHaveAttribute(
-			"src",
-			/assets\/moments\/thumbnails\/.*-384\.webp/,
+		const grid = page.locator(".moment-card__gallery--grid").first();
+		await expect(grid).toBeVisible();
+		// 网格固定 3 列
+		const columns = await grid.evaluate(
+			(node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
 		);
-		await expect(thumbnail).toHaveAttribute(
-			"srcset",
-			/-192\.webp 192w.*-640\.webp 640w/,
+		expect(columns).toBe(3);
+		// 所有可见瓦片等宽等高，且为 1:1 正方形
+		const boxes = await grid
+			.locator(".moment-card__tile:visible")
+			.evaluateAll((nodes) =>
+				nodes.slice(0, 6).map((node) => {
+					const rect = node.getBoundingClientRect();
+					return { w: Math.round(rect.width), h: Math.round(rect.height) };
+				}),
+			);
+		expect(boxes.length).toBeGreaterThan(0);
+		for (const box of boxes) {
+			expect(box.w).toBe(boxes[0].w);
+			expect(box.h).toBe(boxes[0].h);
+			expect(Math.abs(box.w / box.h - 1)).toBeLessThan(0.05);
+		}
+		// 单图保留 4:3 展示比例
+		const singleTile = page.locator(
+			".moment-card__gallery--single .moment-card__tile",
+		);
+		await expect(singleTile).toHaveCount(1);
+		const singleBox = await singleTile.boundingBox();
+		expect(singleBox).not.toBeNull();
+		expect(
+			Math.abs((singleBox?.width ?? 0) / (singleBox?.height ?? 1) - 4 / 3),
+		).toBeLessThan(0.05);
+
+		// 超过 6 张：首屏 6 格 + 第 6 格「+N 展开」胶囊，点击展开其余照片
+		const moreGrid = page
+			.locator(".moment-card__gallery--grid")
+			.filter({ has: page.locator(".moment-card__more") })
+			.first();
+		await moreGrid.scrollIntoViewIfNeeded();
+		const initialVisible = await moreGrid
+			.locator(".moment-card__tile:visible")
+			.count();
+		expect(initialVisible).toBe(6);
+		await expect(moreGrid.locator(".moment-card__more")).toContainText("+");
+		await moreGrid.locator(".moment-card__tile").nth(5).click();
+		await expect(moreGrid.locator(".moment-card__tile:visible")).toHaveCount(
+			initialVisible + 3,
+		);
+		await expect(moreGrid.locator(".moment-card__more")).not.toContainText("+");
+		await moreGrid.locator(".moment-card__tile").nth(5).click();
+		await expect(moreGrid.locator(".moment-card__tile:visible")).toHaveCount(
+			initialVisible,
 		);
 	});
 
@@ -110,7 +137,9 @@ test.describe("动态页", () => {
 		const scrollBeforeCollapse = await page.evaluate(() => window.scrollY);
 		await page.keyboard.press("Escape");
 		await expect(viewer).toHaveCount(0);
-		await expect(page.locator(".moment-card__gallery--mosaic")).toBeVisible();
+		await expect(
+			page.locator(".moment-card__gallery--grid").first(),
+		).toBeVisible();
 		await expect
 			.poll(() => page.evaluate(() => window.scrollY))
 			.toBe(scrollBeforeCollapse);
